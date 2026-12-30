@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<script>
+(function () {
+  var h = location.hostname.toLowerCase();
+  if (h === "panel.testmeow.cc.cd" || h.indexOf("panel.") === 0) {
+    if (location.pathname.indexOf("app.html") === -1) {
+      location.replace("/app.html" + location.search + location.hash);
+    }
+  }
+})();
+</script>
+
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>測試喵 · 官方網站</title>
+  <meta name="description" content="測試喵 Discord 機器人：音樂、防炸、客服工單、AI 生圖、驗證與更多。" />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #0b1220;
+      --card: #121a2b;
+      --line: rgba(125, 180, 255, 0.18);
+      --text: #e8eefc;
+      --muted: #9aa8c7;
+      --blue: #3b82f6;
+      --blue2: #60a5fa;
+      --glow: rgba(59, 130, 246, 0.35);
+      --ok: #34d399;
+      --bad: #f87171;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: "Noto Sans TC", system-ui, sans-serif;
+      background: radial-gradient(1200px 600px at 10% -10%, #1a2a4a 0%, transparent 55%),
+                  radial-gradient(900px 500px at 100% 0%, #14203a 0%, transparent 50%),
+                  var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      line-height: 1.65;
+    }
+    a { color: var(--blue2); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .wrap { max-width: 1040px; margin: 0 auto; padding: 28px 20px 72px; }
+    header {
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 16px; padding: 8px 0 24px; border-bottom: 1px solid var(--line);
+      margin-bottom: 28px; flex-wrap: wrap;
+    }
+    .brand { display: flex; align-items: center; gap: 12px; font-weight: 900; font-size: 1.15rem; color: var(--text); text-decoration: none; }
+    .brand:hover { text-decoration: none; }
+    .logo {
+      width: 48px; height: 48px; border-radius: 50%; object-fit: cover;
+      box-shadow: 0 0 0 2px rgba(96,165,250,.35), 0 0 24px var(--glow);
+    }
+    nav { display: flex; gap: 10px; flex-wrap: wrap; }
+    nav a {
+      color: var(--text); background: rgba(255,255,255,0.04);
+      border: 1px solid var(--line); padding: 8px 14px; border-radius: 999px;
+      font-size: 0.9rem; text-decoration: none;
+    }
+    nav a:hover { border-color: var(--blue); background: rgba(59,130,246,0.12); text-decoration: none; }
+    nav a.primary {
+      background: linear-gradient(135deg, var(--blue), #2563eb);
+      border-color: transparent; box-shadow: 0 8px 24px var(--glow);
+    }
+    h1 { font-size: clamp(1.5rem, 3.5vw, 2.1rem); font-weight: 900; margin-bottom: 8px; }
+    h2 { font-size: 1.2rem; margin: 36px 0 14px; }
+    .lead { color: var(--muted); margin-bottom: 20px; }
+    .stats {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+      gap: 10px; margin: 18px 0 8px;
+    }
+    .stat {
+      background: var(--card); border: 1px solid var(--line); border-radius: 14px;
+      padding: 14px 10px; text-align: center;
+    }
+    .stat .n { font-size: 1.35rem; font-weight: 900; color: #dbeafe; font-variant-numeric: tabular-nums; }
+    .stat .l { font-size: 0.75rem; color: var(--muted); margin-top: 2px; }
+    .note { font-size: 0.85rem; color: var(--muted); margin: 8px 0 16px; }
+    .note.err { color: var(--bad); }
+    .note.ok { color: var(--ok); }
+    .box {
+      background: var(--card); border: 1px solid var(--line); border-radius: 16px;
+      padding: 18px 16px; margin-bottom: 14px;
+    }
+    .box label { display: block; font-size: 0.85rem; color: var(--muted); margin-bottom: 6px; }
+    .box input {
+      width: 100%; padding: 10px 12px; border-radius: 10px;
+      border: 1px solid var(--line); background: #0d1524; color: var(--text);
+      font-size: 0.95rem;
+    }
+    .box .row { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 10px; }
+    .box button {
+      border: none; border-radius: 999px; padding: 10px 18px; font-weight: 700;
+      cursor: pointer; background: linear-gradient(135deg, var(--blue), #2563eb); color: #fff;
+    }
+    .box button.ghost {
+      background: transparent; border: 1px solid var(--line); color: var(--text);
+    }
+    .feat-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 16px;
+    }
+    .feat {
+      background: var(--card); border: 1px solid var(--line); border-radius: 16px;
+      overflow: hidden; display: flex; flex-direction: column;
+    }
+    .feat img {
+      width: 100%; height: 160px; object-fit: cover; object-position: top;
+      background: #0a1020; border-bottom: 1px solid var(--line);
+    }
+    .feat .body { padding: 14px 16px 16px; }
+    .feat h3 { font-size: 1.05rem; margin-bottom: 6px; }
+    .feat p { font-size: 0.9rem; color: var(--muted); }
+    details.faq {
+      background: var(--card); border: 1px solid var(--line); border-radius: 12px;
+      padding: 12px 16px; margin-bottom: 10px;
+    }
+    details.faq summary { cursor: pointer; font-weight: 700; }
+    details.faq p { color: var(--muted); margin-top: 8px; font-size: 0.92rem; }
+    footer {
+      margin-top: 48px; padding-top: 18px; border-top: 1px solid var(--line);
+      color: var(--muted); font-size: 0.85rem;
+      display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+    }
+    code { background: rgba(255,255,255,0.06); padding: 2px 6px; border-radius: 6px; font-size: 0.85em; }
+    pre {
+      background: #0a1020; border: 1px solid var(--line); border-radius: 10px;
+      padding: 12px; overflow-x: auto; font-size: 0.82rem; color: #cbd5e1; margin-top: 8px;
+    }
+
+    .hero h1 { letter-spacing: -0.02em; }
+    .tags { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+    .tag {
+      font-size: 0.82rem; color: var(--muted); border: 1px solid var(--line);
+      padding: 6px 12px; border-radius: 999px; background: rgba(255,255,255,0.03);
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <a class="brand" href="/"><img class="logo" src="/avatar.png" alt="測試喵" width="48" height="48" />測試喵</a>
+      <nav>
+        <a href="https://discord.com/oauth2/authorize?client_id=1563364844932038708" target="_blank" rel="noopener">邀請機器人</a>
+        <a href="/terms">服務條款</a>
+        <a href="/privacy">隱私政策</a>
+        <a class="primary" href="https://panel.testmeow.cc.cd/">控制面板</a>
+      </nav>
+    </header>
+
+    <section class="hero">
+      <h1>給伺服器的多功能 Discord 機器人</h1>
+      <p class="lead">音樂、防炸群、客服工單、歡迎訊息、身分組領取、YouTube 通知、AI 生圖——一台搞定。</p>
+    </section>
+
+    <section class="stats" id="stats">
+      <div class="stat"><div class="n" id="s-guilds">—</div><div class="l">伺服器</div></div>
+      <div class="stat"><div class="n" id="s-members">—</div><div class="l">總成員</div></div>
+      <div class="stat"><div class="n" id="s-ping">—</div><div class="l">延遲</div></div>
+      <div class="stat"><div class="n" id="s-ver">—</div><div class="l">版本</div></div>
+    </section>
+    <p class="note" id="stats-note">正在讀取即時數據…（機器人與官網分開託管時，需設定 API 位址）</p>
+
+    <h2>功能一覽</h2>
+    <div class="feat-grid">
+      <article class="feat">
+        <img src="/features/yt-live.jpg" alt="YouTube 開播通知" loading="lazy" />
+        <div class="body">
+          <h3>YouTube 開播／發片通知</h3>
+          <p>訂閱頻道後，開播或上架新片會自動推播到指定文字頻道，附上影片連結與預覽。</p>
+        </div>
+      </article>
+      <article class="feat">
+        <img src="/features/welcome.jpg" alt="歡迎訊息" loading="lazy" />
+        <div class="body">
+          <h3>歡迎／離開訊息</h3>
+          <p>自訂嵌入式歡迎卡：伺服器名稱、目前人數、圖示等，新成員加入第一眼就感受到社群氣氛。</p>
+        </div>
+      </article>
+      <article class="feat">
+        <img src="/features/ticket.jpg" alt="客服工單" loading="lazy" />
+        <div class="body">
+          <h3>客服工單系統</h3>
+          <p>選單或按鈕開單、認領／關閉／刪除、AI 輔助審核與關閉日誌，方便管理回報與協助。</p>
+        </div>
+      </article>
+      <article class="feat">
+        <img src="/features/roles.jpg" alt="身分組領取" loading="lazy" />
+        <div class="body">
+          <h3>身分組領取選單</h3>
+          <p>用下拉選單一次領取或移除身分組，面板清楚、減少刷頻與錯誤點擊。</p>
+        </div>
+      </article>
+      <article class="feat">
+        <img src="/features/imagine.jpg" alt="AI 生圖" loading="lazy" />
+        <div class="body">
+          <h3>AI 生圖</h3>
+          <p>輸入描述即可生成圖片，適合活動宣傳圖、梗圖或簡單視覺素材。</p>
+        </div>
+      </article>
+    </div>
+    <div class="tags" style="margin-top:16px">
+      <span class="tag">音樂</span>
+      <span class="tag">防炸群</span>
+      <span class="tag">客服工單</span>
+      <span class="tag">AI</span>
+      <span class="tag">驗證／抽獎</span>
+    </div>
+
+    <h2>常見問題</h2>
+    <details class="faq">
+      <summary>為什麼官網數字都是「—」？</summary>
+      <p>官網在 Cloudflare Pages，機器人在另一台主機。Pages 讀不到機器人內部的 8787 端口，必須另外架 <code>api</code> 網域（Worker / Tunnel）指到機器人的 <code>/api/public</code>，或在控制面板手動填入 API 網址。</p>
+    </details>
+    <details class="faq">
+      <summary>條款、隱私可以開，為什麼 /api/public 不行？</summary>
+      <p><code>/terms</code>、<code>/privacy</code> 是靜態網頁；<code>/api/public</code> 是機器人程式提供的接口，不會出現在 Pages 專案裡。</p>
+    </details>
+    <details class="faq">
+      <summary>控制面板要怎麼連上機器人？</summary>
+      <p>到 <a href="https://panel.testmeow.cc.cd/">控制面板</a>，在「API 位址」填入可公開存取的機器人 API（例如 <code>https://api.你的網域</code>），按儲存後重新整理。機器人需已啟用面板 API（port 8787）。</p>
+    </details>
+    <details class="faq">
+      <summary>如何邀請測試喵？</summary>
+      <p>點右上角「邀請機器人」，在 Discord 授權後選擇伺服器即可。建議給予管理訊息、連接語音、管理身分組等所需權限。</p>
+    </details>
+    <details class="faq">
+      <summary>服務條款與隱私在哪？</summary>
+      <p><a href="/terms">服務條款 /terms</a>　·　<a href="/privacy">隱私政策 /privacy</a></p>
+    </details>
+
+    <footer>
+      <span>© 測試喵 · testmeow.cc.cd</span>
+      <span><a href="https://panel.testmeow.cc.cd/">控制面板</a> · <a href="/terms">服務條款</a> · <a href="/privacy">隱私政策</a></span>
+    </footer>
+  </div>
+  <script>
+    function getApiBase() {
+      const saved = localStorage.getItem("TESTMEOW_STATS_API");
+      if (saved) return saved.replace(/\/$/, "");
+      if (window.TESTMEOW_STATS_API) return String(window.TESTMEOW_STATS_API).replace(/\/$/, "");
+      return "";
+    }
+    function fmtNum(n) {
+      if (n == null || n < 0) return "—";
+      return Number(n).toLocaleString("zh-TW");
+    }
+    function fmtUptime(sec) {
+      sec = Math.max(0, Number(sec) || 0);
+      const d = Math.floor(sec / 86400);
+      const h = Math.floor((sec % 86400) / 3600);
+      const m = Math.floor((sec % 3600) / 60);
+      if (d > 0) return d + "天" + h + "時";
+      if (h > 0) return h + "時" + m + "分";
+      return m + "分";
+    }
+    async function loadStats() {
+      const note = document.getElementById("stats-note");
+      const base = getApiBase();
+      if (!base) {
+        note.className = "note err";
+        note.innerHTML = "尚未設定 API 位址。請到 <a href=\"https://panel.testmeow.cc.cd/\">控制面板</a> 填入機器人公開 API（與 Cloudflare 分開託管時必填）。";
+        return;
+      }
+      try {
+        const res = await fetch(base + "/api/public", { cache: "no-store" });
+        if (!res.ok) throw new Error("HTTP " + res.status);
+        const d = await res.json();
+        document.getElementById("s-guilds").textContent = fmtNum(d.guilds);
+        document.getElementById("s-members").textContent = fmtNum(d.members);
+        document.getElementById("s-ping").textContent = (d.latency_ms >= 0 ? d.latency_ms + "ms" : "—");
+        document.getElementById("s-ver").textContent = d.version || "—";
+        note.className = "note ok";
+        note.textContent = "已連線 · " + base + " · 約每 60 秒更新";
+      } catch (e) {
+        note.className = "note err";
+        note.textContent = "連線失敗：" + base + " （請確認機器人已開 API，且此網址可從外網開啟 /api/public）";
+      }
+    }
+    loadStats();
+    setInterval(loadStats, 60000);
+  </script>
+</body>
+</html>
