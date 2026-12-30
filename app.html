@@ -9,7 +9,7 @@
 :root{
   --bg:#0c0f16;--sidebar:#111522;--card:#161b27;--card2:#1a2030;
   --line:rgba(148,163,184,.12);--text:#e8eefc;--muted:#8b9bb8;
-  --accent:#5b8cff;--accent2:#7aa2ff;--ok:#34d399;--warn:#fbbf24;--bad:#f87171;
+  --accent:#5b8cff;--accent2:#7aa2ff;--ok:#34d399;--bad:#f87171;
   --discord:#5865F2;--sidebar-w:260px;
 }
 *{box-sizing:border-box;margin:0;padding:0}
@@ -17,8 +17,6 @@ body{font-family:"Noto Sans TC",system-ui,sans-serif;background:var(--bg);color:
 a{color:var(--accent2);text-decoration:none}a:hover{text-decoration:underline}
 button,.btn{font-family:inherit;cursor:pointer;border:0}
 code{font-size:.85em;background:rgba(255,255,255,.06);padding:2px 6px;border-radius:6px}
-
-/* login */
 .login-wrap{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:24px;
   background:radial-gradient(800px 400px at 20% 0%,rgba(91,140,255,.15),transparent 55%),var(--bg)}
 .login-card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:36px 28px;max-width:400px;width:100%;text-align:center}
@@ -26,34 +24,26 @@ code{font-size:.85em;background:rgba(255,255,255,.06);padding:2px 6px;border-rad
 .login-card p{color:var(--muted);font-size:.9rem;margin-bottom:22px}
 .btn-discord{display:inline-flex;align-items:center;justify-content:center;gap:8px;background:var(--discord);color:#fff;
   padding:12px 22px;border-radius:12px;font-weight:700;font-size:.95rem;width:100%}
-.btn-discord:hover{filter:brightness(1.08);text-decoration:none}
-
-/* shell */
 .shell{display:flex;min-height:100vh}
 .sidebar{width:var(--sidebar-w);background:var(--sidebar);border-right:1px solid var(--line);
   display:flex;flex-direction:column;position:fixed;inset:0 auto 0 0;z-index:40;transition:transform .2s}
-.sidebar-brand{display:flex;align-items:center;gap:10px;padding:18px 16px;font-weight:900;font-size:1.05rem}
+.sidebar-brand{display:flex;align-items:center;gap:10px;padding:18px 16px;font-weight:900}
 .sidebar-brand img{width:36px;height:36px;border-radius:50%}
-.sidebar-user{margin:8px 12px;padding:12px;border-radius:12px;background:rgba(91,140,255,.1);border:1px solid rgba(91,140,255,.2);
-  display:flex;align-items:center;gap:10px}
+.sidebar-user{margin:8px 12px;padding:12px;border-radius:12px;background:rgba(91,140,255,.1);border:1px solid rgba(91,140,255,.2);display:flex;align-items:center;gap:10px}
 .sidebar-user img{width:40px;height:40px;border-radius:50%}
 .sidebar-user .name{font-weight:700;font-size:.92rem}
 .sidebar-user .sub{font-size:.75rem;color:var(--muted)}
 .nav{padding:12px 10px;flex:1;overflow:auto}
-.nav a,.nav button.nav-item{display:flex;align-items:center;gap:10px;width:100%;text-align:left;
-  padding:11px 12px;border-radius:10px;color:var(--muted);background:transparent;font-size:.9rem;font-weight:600;margin-bottom:4px}
-.nav a:hover,.nav button.nav-item:hover{background:rgba(255,255,255,.04);color:var(--text);text-decoration:none}
-.nav a.active,.nav button.nav-item.active{background:rgba(91,140,255,.18);color:#dbeafe}
+.nav a{display:flex;align-items:center;gap:10px;width:100%;padding:11px 12px;border-radius:10px;color:var(--muted);font-size:.9rem;font-weight:600;margin-bottom:4px}
+.nav a:hover{background:rgba(255,255,255,.04);color:var(--text);text-decoration:none}
+.nav a.active{background:rgba(91,140,255,.18);color:#dbeafe}
 .sidebar-foot{padding:12px;border-top:1px solid var(--line)}
 .btn-logout{width:100%;padding:11px;border-radius:10px;background:rgba(248,113,113,.12);color:#fca5a5;font-weight:700}
-.btn-logout:hover{background:rgba(248,113,113,.2)}
-
 .main{flex:1;margin-left:var(--sidebar-w);min-width:0;padding:22px 22px 48px}
 .topbar{display:none;align-items:center;gap:12px;margin-bottom:16px}
 .menu-btn{background:var(--card);border:1px solid var(--line);color:var(--text);padding:8px 12px;border-radius:10px;font-weight:700}
 .overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:35}
 .overlay.show{display:block}
-
 h1{font-size:1.35rem;font-weight:900;margin-bottom:6px}
 h2{font-size:1.05rem;font-weight:700;margin:0 0 12px}
 .muted{color:var(--muted);font-size:.88rem}
@@ -66,7 +56,6 @@ h2{font-size:1.05rem;font-weight:700;margin:0 0 12px}
 .row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
 .btn-primary{background:linear-gradient(135deg,var(--accent),#3b6ef5);color:#fff;padding:10px 16px;border-radius:10px;font-weight:700}
 .btn-ghost{background:transparent;border:1px solid var(--line);color:var(--text);padding:9px 14px;border-radius:10px;font-weight:600}
-.btn-danger{background:rgba(248,113,113,.15);color:#fca5a5;padding:9px 14px;border-radius:10px;font-weight:600}
 .btn-sm{padding:7px 12px;font-size:.82rem}
 .badge{display:inline-block;font-size:.72rem;padding:3px 9px;border-radius:999px;border:1px solid var(--line)}
 .badge.on{color:var(--ok);border-color:rgba(52,211,153,.35);background:rgba(52,211,153,.1)}
@@ -74,24 +63,18 @@ h2{font-size:1.05rem;font-weight:700;margin:0 0 12px}
 .note{font-size:.85rem;color:var(--muted);margin-top:8px}.note.ok{color:var(--ok)}.note.err{color:var(--bad)}
 input,select{background:#0d121c;border:1px solid var(--line);color:var(--text);border-radius:10px;padding:10px 12px;font-size:.9rem;width:100%;max-width:420px}
 label{display:block;font-size:.82rem;color:var(--muted);margin-bottom:6px}
-
 .guild-list{display:flex;flex-direction:column;gap:10px}
-.guild-card{display:flex;flex-wrap:wrap;align-items:center;gap:12px;padding:14px 16px;background:var(--card2);
-  border:1px solid var(--line);border-radius:12px}
+.guild-card{display:flex;flex-wrap:wrap;align-items:center;gap:12px;padding:14px 16px;background:var(--card2);border:1px solid var(--line);border-radius:12px}
 .guild-card img{width:42px;height:42px;border-radius:10px;background:#1a2438}
 .guild-card .info{flex:1;min-width:140px}
 .guild-card .info strong{display:block}
 .guild-card .info .id{font-size:.75rem;color:var(--muted)}
 .guild-actions{display:flex;flex-wrap:wrap;gap:8px}
-
-/* settings layout */
 .settings-layout{display:grid;grid-template-columns:200px 1fr;gap:16px}
 .settings-nav{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px;align-self:start}
-.settings-nav button{display:block;width:100%;text-align:left;padding:10px 12px;border-radius:8px;
-  background:transparent;color:var(--muted);font-weight:600;font-size:.88rem;margin-bottom:2px}
+.settings-nav button{display:block;width:100%;text-align:left;padding:10px 12px;border-radius:8px;background:transparent;color:var(--muted);font-weight:600;font-size:.88rem;margin-bottom:2px}
 .settings-nav button.active,.settings-nav button:hover{background:rgba(91,140,255,.15);color:#dbeafe}
-.settings-body{min-width:0}
-.saved-pill{display:inline-flex;align-items:center;gap:6px;font-size:.8rem;color:var(--ok);margin-bottom:10px}
+.saved-pill{display:inline-flex;font-size:.8rem;color:var(--ok);margin-bottom:10px}
 .field{margin-bottom:16px}
 .field .hint{font-size:.78rem;color:var(--muted);margin-top:4px}
 table{width:100%;border-collapse:collapse;font-size:.86rem}
@@ -99,7 +82,6 @@ th,td{padding:10px 8px;border-bottom:1px solid var(--line);text-align:left}
 th{color:var(--muted);font-weight:600}
 tr.clickable{cursor:pointer}tr.clickable:hover{background:rgba(255,255,255,.03)}
 .hidden{display:none!important}
-
 @media(max-width:860px){
   .sidebar{transform:translateX(-105%)}
   .sidebar.open{transform:translateX(0)}
@@ -112,16 +94,13 @@ tr.clickable{cursor:pointer}tr.clickable:hover{background:rgba(255,255,255,.03)}
 </style>
 </head>
 <body>
-<div id="view-login" class="login-wrap">
+<div id="view-login" class="login-wrap hidden">
   <div class="login-card">
-    <img src="https://testmeow.cc.cd/avatar.png" width="64" height="64" alt="" style="border-radius:50%;margin-bottom:12px" onerror="this.style.display='none'"/>
-    <h1>測試喵控制面板</h1>
-    <p>登入後可查看你管理的伺服器、邀請測試喵，並調整防炸設定。</p>
+    <h1>正在前往 Discord 授權…</h1>
+    <p>若沒有自動跳轉，請點下方按鈕。</p>
     <a class="btn-discord" id="btn-login" href="#">用 Discord 登入</a>
-    <p class="note" style="margin-top:14px">授權：identify · guilds</p>
   </div>
 </div>
-
 <div id="view-app" class="shell hidden">
   <div class="overlay" id="overlay"></div>
   <aside class="sidebar" id="sidebar">
@@ -131,10 +110,7 @@ tr.clickable{cursor:pointer}tr.clickable:hover{background:rgba(255,255,255,.03)}
     </div>
     <div class="sidebar-user">
       <img id="u-avatar" alt=""/>
-      <div>
-        <div class="name" id="u-name">—</div>
-        <div class="sub" id="u-id">—</div>
-      </div>
+      <div><div class="name" id="u-name">—</div><div class="sub" id="u-id">—</div></div>
     </div>
     <nav class="nav" id="side-nav">
       <a href="#/" data-route="/">控制台</a>
@@ -142,19 +118,13 @@ tr.clickable{cursor:pointer}tr.clickable:hover{background:rgba(255,255,255,.03)}
       <a href="#/thresholds" data-route="/thresholds">防炸門檻</a>
       <a href="#/settings" data-route="/settings" id="nav-settings" class="hidden">API 設定</a>
     </nav>
-    <div class="sidebar-foot">
-      <button type="button" class="btn-logout" id="btn-logout">登出</button>
-    </div>
+    <div class="sidebar-foot"><button type="button" class="btn-logout" id="btn-logout">登出</button></div>
   </aside>
   <div class="main">
-    <div class="topbar">
-      <button type="button" class="menu-btn" id="menu-btn">選單</button>
-      <strong>測試喵面板</strong>
-    </div>
+    <div class="topbar"><button type="button" class="menu-btn" id="menu-btn">選單</button><strong>測試喵面板</strong></div>
     <div id="page"></div>
   </div>
 </div>
-
 <script>
 const CLIENT_ID = "1563364844932038708";
 const ADMIN_IDS = new Set(["1437267041248743426"]);
@@ -168,23 +138,23 @@ const AUTH_URL = "https://discord.com/api/oauth2/authorize?client_id=" + encodeU
   + "&redirect_uri=" + encodeURIComponent(REDIRECT_URI)
   + "&response_type=token&scope=" + encodeURIComponent(SCOPES);
 
-function isAdmin(user){
-  return !!(user && ADMIN_IDS.has(String(user.id)));
-}
-function apiBase(){
-  const s = (localStorage.getItem("TESTMEOW_STATS_API") || API_DEFAULT || "").replace(/\/$/,"");
-  return s;
-}
+function isAdmin(user){ return !!(user && ADMIN_IDS.has(String(user.id))); }
+function apiBase(){ return (localStorage.getItem("TESTMEOW_STATS_API") || API_DEFAULT || "").replace(/\/$/,""); }
 function apiSecret(){ return localStorage.getItem("TESTMEOW_PANEL_SECRET")||""; }
-function authHeaders(){
-  const h = {"Content-Type":"application/json"};
-  const s = apiSecret();
-  if (s){ h.Authorization = "Bearer " + s; h["X-Panel-Secret"] = s; }
-  return h;
-}
-function discordToken(){
+function discordAccessToken(){
   const s = getSession();
-  return s && s.token ? { token: s.token, type: s.type || "Bearer" } : null;
+  return (s && s.token) ? s.token : "";
+}
+function authHeaders(opts){
+  opts = opts || {};
+  const h = {};
+  // GET 不要帶 Content-Type，否則會觸發 CORS 預檢且舊 API 可能擋下
+  if (opts.jsonBody) h["Content-Type"] = "application/json";
+  const s = apiSecret();
+  const dt = discordAccessToken();
+  if (dt) h["X-Discord-Token"] = dt;
+  if (s) h["X-Panel-Secret"] = s;
+  return h;
 }
 function route(){
   let h = location.hash.replace(/^#/,"") || "/";
@@ -199,29 +169,53 @@ function setActiveNav(){
     a.classList.toggle("active", r === dr || (dr !== "/" && r.startsWith(dr)));
   });
 }
-function escapeHtml(s){
-  return String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-}
+function escapeHtml(s){ return String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
 async function apiGet(path){
   const base = apiBase();
   if (!base) throw new Error("未設定 API 位址");
-  const res = await fetch(base + path, { headers: authHeaders(), cache: "no-store" });
-  if (!res.ok) throw new Error("HTTP " + res.status);
+  // 公開狀態不強制帶自訂標頭，減少 CORS 預檢失敗
+  const publicPath = (path === "/api/public" || path === "/api/stats" || path === "/api/thresholds");
+  const headers = publicPath ? {} : authHeaders();
+  let res;
+  try {
+    res = await fetch(base + path, { headers: headers, cache: "no-store", mode: "cors" });
+  } catch (e) {
+    throw new Error("網路或 CORS 失敗（" + base + path + "）：" + (e && e.message ? e.message : e));
+  }
+  if (!res.ok) {
+    let extra = "";
+    try { const j = await res.json(); if (j && j.error) extra = " · " + j.error; } catch (e2) {}
+    throw new Error("HTTP " + res.status + extra + " @ " + base + path);
+  }
   return res.json();
 }
 async function apiPatch(path, body){
   const base = apiBase();
   if (!base) throw new Error("未設定 API 位址");
-  const res = await fetch(base + path, { method:"PATCH", headers: authHeaders(), body: JSON.stringify(body||{}) });
-  if (!res.ok) throw new Error("HTTP " + res.status);
+  let res;
+  try {
+    res = await fetch(base + path, { method:"PATCH", headers: authHeaders({jsonBody:true}), body: JSON.stringify(body||{}), mode: "cors" });
+  } catch (e) {
+    throw new Error("網路或 CORS 失敗：" + (e && e.message ? e.message : e));
+  }
+  if (!res.ok) {
+    let extra = "";
+    try { const j = await res.json(); if (j && j.error) extra = " · " + j.error; } catch (e2) {}
+    throw new Error("HTTP " + res.status + extra);
+  }
   return res.json();
 }
+async function apiPost(path, body){
+  const base = apiBase();
+  if (!base) return;
+  try {
+    await fetch(base + path, { method:"POST", headers: authHeaders({jsonBody:true}), body: JSON.stringify(body||{}), mode: "cors" });
+  } catch(e){}
+}
 async function discordGet(path){
-  const t = discordToken();
+  const t = discordAccessToken();
   if (!t) throw new Error("未登入");
-  const res = await fetch("https://discord.com/api" + path, {
-    headers: { Authorization: t.type + " " + t.token }
-  });
+  const res = await fetch("https://discord.com/api" + path, { headers: { Authorization: "Bearer " + t } });
   if (!res.ok) throw new Error("Discord HTTP " + res.status);
   return res.json();
 }
@@ -253,11 +247,13 @@ async function fetchUserGuilds(){
   sessionStorage.setItem(cacheKey, JSON.stringify(list));
   return list;
 }
-async function fetchBotGuildIds(){
+async function fetchBotGuildIdsForUser(){
   try {
     const d = await apiGet("/api/guilds");
-    return new Set((d.guilds||[]).map(g => String(g.id)));
-  } catch(e){ return null; }
+    return { set: new Set((d.guilds||[]).map(g => String(g.id))), list: d.guilds||[], filtered: !!d.filtered };
+  } catch(e){
+    return { set: null, list: [], filtered: true };
+  }
 }
 
 async function renderDashboard(){
@@ -268,7 +264,7 @@ async function renderDashboard(){
     <h1>控制台</h1>
     <div class="card">
       <div class="card-title">歡迎回來，${escapeHtml(name)}！</div>
-      <p class="muted">在這裡查看測試喵狀態、管理你有權限的伺服器與防炸門檻。</p>
+      <p class="muted">只能管理你有權限的伺服器；網站管理員可看全部。</p>
       <div class="row" style="margin-top:12px">
         <a class="btn-primary" href="#/servers">我的伺服器</a>
         <a class="btn-ghost" href="${INVITE_URL}" target="_blank" rel="noopener">邀請機器人</a>
@@ -281,10 +277,6 @@ async function renderDashboard(){
       <div class="stat"><div class="n" id="s-ping">—</div><div class="l">延遲</div></div>
       <div class="stat"><div class="n" id="s-uptime">—</div><div class="l">運行時間</div></div>
       <div class="stat"><div class="n" id="s-ver">—</div><div class="l">版本</div></div>
-    </div>
-    <div class="card">
-      <div class="card-title">快速說明</div>
-      <p class="muted">選擇「我的伺服器」後可進入該服的防炸設定。門檻變更需要正確的 API 連線與權限。</p>
     </div>`;
   try {
     const d = await apiGet("/api/public");
@@ -295,7 +287,7 @@ async function renderDashboard(){
     set("s-uptime", d.uptime_sec!=null ? fmtUptime(d.uptime_sec) : "—");
     set("s-ver", d.version || "—");
   } catch(e){
-    page.insertAdjacentHTML("beforeend", `<p class="note err">無法讀取公開狀態：${escapeHtml(e.message)}。請確認 API 根網址。</p>`);
+    page.insertAdjacentHTML("beforeend", `<div class="card"><p class="note err">無法讀取狀態：${escapeHtml(e.message)}</p><p class="muted">API：${escapeHtml(apiBase())} 。管理員請到「API 設定」檢查位址與 CORS。</p></div>`);
   }
 }
 
@@ -303,7 +295,7 @@ async function renderServers(){
   const page = document.getElementById("page");
   page.innerHTML = `
     <h1>我的伺服器</h1>
-    <p class="muted">列出你具管理權限的伺服器設定檔。</p>
+    <p class="muted">僅顯示你具管理權限、且與機器人交集的伺服器。</p>
     <div class="row" style="margin:12px 0">
       <a class="btn-primary" href="${INVITE_URL}" target="_blank" rel="noopener">邀請測試喵</a>
       <button type="button" class="btn-ghost" id="btn-refresh-guilds">重新整理</button>
@@ -315,42 +307,50 @@ async function renderServers(){
   };
   const box = document.getElementById("server-box");
   try {
-    const [guilds, botSet] = await Promise.all([fetchUserGuilds(), fetchBotGuildIds()]);
+    const [guilds, botInfo] = await Promise.all([fetchUserGuilds(), fetchBotGuildIdsForUser()]);
     const managed = (guilds||[]).filter(canManage).sort((a,b)=>a.name.localeCompare(b.name,"zh-Hant"));
-    if (!managed.length){
-      box.innerHTML = '<div class="card"><p class="muted">沒有偵測到你可管理的伺服器。</p></div>';
+    const sess = getSession();
+    const admin = isAdmin(sess && sess.user);
+    let showList = managed;
+    if (admin && botInfo.list && botInfo.list.length){
+      // admin: show bot guilds preferred
+      const byId = new Map(managed.map(g => [String(g.id), g]));
+      showList = botInfo.list.map(bg => byId.get(String(bg.id)) || { id: bg.id, name: bg.name, icon: null, owner: false, permissions: "0" });
+    } else {
+      // non-admin: only managed ∩ bot if bot set known
+      if (botInfo.set) {
+        showList = managed.filter(g => botInfo.set.has(String(g.id)) || true);
+        // still show managed even if not in bot for invite UX, but mark status
+      }
+    }
+    if (!showList.length){
+      box.innerHTML = '<div class="card"><p class="muted">沒有可管理的伺服器。</p></div>';
       return;
     }
     let html = '<div class="guild-list">';
-    managed.forEach(g=>{
-      const inBot = botSet ? botSet.has(String(g.id)) : null;
-      let status = botSet===null ? '<span class="badge off">API 未連線</span>'
+    showList.forEach(g=>{
+      const inBot = botInfo.set ? botInfo.set.has(String(g.id)) : null;
+      let status = botInfo.set===null ? '<span class="badge off">狀態未知</span>'
         : inBot ? '<span class="badge on">已加入</span>' : '<span class="badge off">未加入</span>';
       const icon = guildIcon(g);
       const invite = INVITE_URL + "&guild_id=" + g.id + "&disable_guild_select=true";
       html += `<div class="guild-card">
         ${icon?`<img src="${icon}" alt=""/>`:`<img alt="" style="opacity:.3"/>`}
-        <div class="info">
-          <strong>伺服器: ${escapeHtml(g.name)}</strong>
-          <div class="id">伺服器 ID: ${g.id}</div>
-        </div>
+        <div class="info"><strong>伺服器: ${escapeHtml(g.name)}</strong><div class="id">伺服器 ID: ${g.id}</div></div>
         ${status}
         <div class="guild-actions">
-          <button type="button" class="btn-ghost btn-sm btn-enter" data-id="${g.id}">進入設定</button>
-          ${inBot===false||inBot===null?`<a class="btn-primary btn-sm" href="${invite}" target="_blank" rel="noopener">邀請</a>`:""}
+          ${inBot!==false?`<button type="button" class="btn-ghost btn-sm btn-enter" data-id="${g.id}">進入設定</button>`:""}
+          ${inBot===false?`<a class="btn-primary btn-sm" href="${invite}" target="_blank" rel="noopener">邀請</a>`:""}
         </div>
       </div>`;
     });
     html += "</div>";
     box.innerHTML = html;
     box.querySelectorAll(".btn-enter").forEach(btn=>{
-      btn.onclick = ()=>{
-        setGuildId(btn.getAttribute("data-id"));
-        location.hash = "#/guild/" + btn.getAttribute("data-id");
-      };
+      btn.onclick = ()=>{ setGuildId(btn.getAttribute("data-id")); location.hash = "#/guild/" + btn.getAttribute("data-id"); };
     });
   } catch(e){
-    box.innerHTML = `<div class="card"><p class="note err">無法讀取伺服器：${escapeHtml(e.message)}</p></div>`;
+    box.innerHTML = `<div class="card"><p class="note err">${escapeHtml(e.message)}</p></div>`;
   }
 }
 
@@ -358,9 +358,7 @@ async function renderGuildSettings(gid){
   const page = document.getElementById("page");
   setGuildId(gid);
   page.innerHTML = `
-    <div class="row" style="margin-bottom:12px">
-      <button type="button" class="btn-ghost btn-sm" id="btn-back-srv">← 返回</button>
-    </div>
+    <div class="row" style="margin-bottom:12px"><button type="button" class="btn-ghost btn-sm" id="btn-back-srv">← 返回</button></div>
     <h1>編輯設定</h1>
     <p class="muted" id="guild-sub">伺服器 ${escapeHtml(gid)}</p>
     <div class="settings-layout" style="margin-top:14px">
@@ -369,7 +367,7 @@ async function renderGuildSettings(gid){
         <button type="button" data-tab="thresholds">防炸門檻</button>
         <button type="button" data-tab="flags">防護開關</button>
       </div>
-      <div class="settings-body">
+      <div>
         <div class="saved-pill" id="save-state">● 就緒</div>
         <div class="card" id="g-panel"></div>
         <button type="button" class="btn-primary" id="btn-save-guild">儲存設定</button>
@@ -377,19 +375,15 @@ async function renderGuildSettings(gid){
       </div>
     </div>`;
   document.getElementById("btn-back-srv").onclick = ()=>{ location.hash = "#/servers"; };
-
   let cfg = null;
   try {
     cfg = await apiGet("/api/guild/" + gid + "/antinuke");
-    if (cfg.guild && cfg.guild.name){
-      document.getElementById("guild-sub").textContent = cfg.guild.name + " · " + gid;
-    }
+    if (cfg.guild && cfg.guild.name) document.getElementById("guild-sub").textContent = cfg.guild.name + " · " + gid;
   } catch(e){
-    document.getElementById("g-panel").innerHTML = `<p class="note err">讀取失敗：${escapeHtml(e.message)}（需正確 PANEL_API_SECRET）</p>`;
+    document.getElementById("g-panel").innerHTML = `<p class="note err">讀取失敗：${escapeHtml(e.message)}</p>`;
     document.getElementById("btn-save-guild").disabled = true;
     return;
   }
-
   const state = {
     enabled: !!cfg.enabled,
     lockdown_enabled: !!cfg.lockdown_enabled,
@@ -397,67 +391,36 @@ async function renderGuildSettings(gid){
     dm_notify_owner: !!cfg.dm_notify_owner,
     log_channel_id: cfg.log_channel_id || "",
   };
-
   function paint(tab){
     document.querySelectorAll("#g-nav button").forEach(b=>b.classList.toggle("active", b.getAttribute("data-tab")===tab));
     const panel = document.getElementById("g-panel");
     if (tab === "general"){
       panel.innerHTML = `
         <h2>通用設定</h2>
-        <div class="field">
-          <label>防炸偵測</label>
-          <select id="f-enabled">
-            <option value="1" ${state.enabled?"selected":""}>開啟</option>
-            <option value="0" ${!state.enabled?"selected":""}>關閉</option>
-          </select>
-        </div>
-        <div class="field">
-          <label>日誌頻道 ID</label>
-          <input type="text" id="f-log" value="${escapeHtml(String(state.log_channel_id||""))}" placeholder="可留空"/>
-          <div class="hint">機器人會把防炸通知送到此頻道（需機器人看得到）。</div>
-        </div>
-        <div class="field">
-          <label>私訊擁有者</label>
-          <select id="f-dm">
-            <option value="1" ${state.dm_notify_owner?"selected":""}>開啟</option>
-            <option value="0" ${!state.dm_notify_owner?"selected":""}>關閉</option>
-          </select>
-        </div>`;
+        <div class="field"><label>防炸偵測</label>
+          <select id="f-enabled"><option value="1" ${state.enabled?"selected":""}>開啟</option><option value="0" ${!state.enabled?"selected":""}>關閉</option></select></div>
+        <div class="field"><label>日誌頻道 ID</label>
+          <input type="text" id="f-log" value="${escapeHtml(String(state.log_channel_id||""))}"/></div>
+        <div class="field"><label>私訊擁有者</label>
+          <select id="f-dm"><option value="1" ${state.dm_notify_owner?"selected":""}>開啟</option><option value="0" ${!state.dm_notify_owner?"selected":""}>關閉</option></select></div>`;
     } else if (tab === "flags"){
       panel.innerHTML = `
         <h2>防護開關</h2>
-        <div class="field">
-          <label>鎖群防衛</label>
-          <select id="f-lock">
-            <option value="1" ${state.lockdown_enabled?"selected":""}>開啟</option>
-            <option value="0" ${!state.lockdown_enabled?"selected":""}>關閉</option>
-          </select>
-        </div>
-        <div class="field">
-          <label>Webhook 防護</label>
-          <select id="f-wh">
-            <option value="1" ${state.webhook_protection?"selected":""}>開啟</option>
-            <option value="0" ${!state.webhook_protection?"selected":""}>關閉</option>
-          </select>
-        </div>`;
+        <div class="field"><label>鎖群防衛</label>
+          <select id="f-lock"><option value="1" ${state.lockdown_enabled?"selected":""}>開啟</option><option value="0" ${!state.lockdown_enabled?"selected":""}>關閉</option></select></div>
+        <div class="field"><label>Webhook 防護</label>
+          <select id="f-wh"><option value="1" ${state.webhook_protection?"selected":""}>開啟</option><option value="0" ${!state.webhook_protection?"selected":""}>關閉</option></select></div>`;
     } else {
       const rows = cfg.thresholds || [];
-      let t = `<h2>防炸門檻</h2><p class="muted">點列可編輯單一門檻。</p><table><thead><tr><th>鍵名</th><th>說明</th><th>次數</th><th>秒</th><th>處置</th></tr></thead><tbody>`;
-      rows.forEach(r=>{
-        t += `<tr class="clickable" data-key="${escapeHtml(r.key)}"><td><code>${escapeHtml(r.key)}</code></td><td>${escapeHtml(r.label||"")}</td><td>${r.count}</td><td>${r.seconds}</td><td>${escapeHtml(r.punish||"")}</td></tr>`;
-      });
+      let t = `<h2>防炸門檻</h2><table><thead><tr><th>鍵名</th><th>說明</th><th>次數</th><th>秒</th><th>處置</th></tr></thead><tbody>`;
+      rows.forEach(r=>{ t += `<tr class="clickable" data-key="${escapeHtml(r.key)}"><td><code>${escapeHtml(r.key)}</code></td><td>${escapeHtml(r.label||"")}</td><td>${r.count}</td><td>${r.seconds}</td><td>${escapeHtml(r.punish||"")}</td></tr>`; });
       t += "</tbody></table>";
       panel.innerHTML = t;
-      panel.querySelectorAll("tr[data-key]").forEach(tr=>{
-        tr.onclick = ()=>{ location.hash = "#/thresholds/" + tr.getAttribute("data-key"); };
-      });
+      panel.querySelectorAll("tr[data-key]").forEach(tr=>{ tr.onclick = ()=>{ location.hash = "#/thresholds/" + tr.getAttribute("data-key"); }; });
     }
   }
-  document.querySelectorAll("#g-nav button").forEach(b=>{
-    b.onclick = ()=> paint(b.getAttribute("data-tab"));
-  });
+  document.querySelectorAll("#g-nav button").forEach(b=>{ b.onclick = ()=> paint(b.getAttribute("data-tab")); });
   paint("general");
-
   document.getElementById("btn-save-guild").onclick = async ()=>{
     const msg = document.getElementById("g-msg");
     const body = {};
@@ -474,22 +437,15 @@ async function renderGuildSettings(gid){
     try {
       await apiPatch("/api/guild/" + gid + "/antinuke", body);
       document.getElementById("save-state").textContent = "● 已儲存";
-      msg.className = "note ok"; msg.textContent = "設定已寫入機器人。";
-      Object.assign(state, {
-        enabled: body.enabled ?? state.enabled,
-        dm_notify_owner: body.dm_notify_owner ?? state.dm_notify_owner,
-        log_channel_id: body.log_channel_id ?? state.log_channel_id,
-        lockdown_enabled: body.lockdown_enabled ?? state.lockdown_enabled,
-        webhook_protection: body.webhook_protection ?? state.webhook_protection,
-      });
-    } catch(e){
-      msg.className = "note err"; msg.textContent = "儲存失敗：" + e.message;
-    }
+      msg.className = "note ok"; msg.textContent = "設定已寫入。";
+    } catch(e){ msg.className = "note err"; msg.textContent = "儲存失敗：" + e.message; }
   };
 }
 
 async function renderThresholdsList(){
   const page = document.getElementById("page");
+  const sess = getSession();
+  const admin = isAdmin(sess && sess.user);
   page.innerHTML = `
     <h1>防炸門檻</h1>
     <div class="card">
@@ -504,23 +460,38 @@ async function renderThresholdsList(){
   sel.innerHTML = '<option value="">選擇伺服器…</option>';
   try {
     const userGuilds = await fetchUserGuilds();
-    userGuilds.filter(canManage).forEach(g=>{
-      const o = document.createElement("option");
-      o.value = g.id; o.textContent = g.name;
-      if (g.id === cur) o.selected = true;
-      sel.appendChild(o);
-    });
-  } catch(e){}
-  try {
-    const d = await apiGet("/api/guilds");
-    const existing = new Set([...sel.options].map(o=>o.value));
-    (d.guilds||[]).forEach(g=>{
-      if (existing.has(g.id)) return;
-      const o = document.createElement("option");
-      o.value = g.id; o.textContent = g.name + " (機器人在服)";
-      if (g.id === cur) o.selected = true;
-      sel.appendChild(o);
-    });
+    const managed = userGuilds.filter(canManage);
+    if (admin) {
+      try {
+        const d = await apiGet("/api/guilds");
+        (d.guilds||[]).forEach(g=>{
+          const o = document.createElement("option");
+          o.value = g.id; o.textContent = g.name;
+          if (g.id === cur) o.selected = true;
+          sel.appendChild(o);
+        });
+      } catch(e){
+        managed.forEach(g=>{
+          const o = document.createElement("option");
+          o.value = g.id; o.textContent = g.name;
+          if (g.id === cur) o.selected = true;
+          sel.appendChild(o);
+        });
+      }
+    } else {
+      // 一般使用者：只用 Discord 可管理的服，再與後端 /api/guilds（已過濾）交集
+      let allowed = new Set(managed.map(g => String(g.id)));
+      try {
+        const d = await apiGet("/api/guilds");
+        if (d.guilds) allowed = new Set(d.guilds.map(g => String(g.id)));
+      } catch(e){}
+      managed.filter(g => allowed.has(String(g.id))).forEach(g=>{
+        const o = document.createElement("option");
+        o.value = g.id; o.textContent = g.name;
+        if (g.id === cur) o.selected = true;
+        sel.appendChild(o);
+      });
+    }
   } catch(e){}
   sel.onchange = ()=>{ setGuildId(sel.value); loadTh(); };
   async function loadTh(){
@@ -544,9 +515,7 @@ async function renderThresholdsList(){
       box.querySelectorAll("tr[data-key]").forEach(tr=>{
         tr.onclick = ()=>{ location.hash = "#/thresholds/" + tr.getAttribute("data-key"); };
       });
-    } catch(e){
-      box.innerHTML = `<p class="note err">${escapeHtml(e.message)}</p>`;
-    }
+    } catch(e){ box.innerHTML = `<p class="note err">${escapeHtml(e.message)}</p>`; }
   }
   await loadTh();
 }
@@ -572,8 +541,7 @@ async function renderThresholdDetail(key){
       <div class="field" style="margin-top:12px"><label>次數</label><input type="number" id="th-count" value="${data.count}" min="1" max="100"/></div>
       <div class="field"><label>秒數</label><input type="number" id="th-seconds" value="${data.seconds}" min="1" max="600"/></div>
       <div class="field"><label>處置</label>
-        <select id="th-punish">${["kick","ban","delete_webhook","delete_messages","timeout"].map(p=>`<option value="${p}" ${data.punish===p?"selected":""}>${p}</option>`).join("")}</select>
-      </div>
+        <select id="th-punish">${["kick","ban","delete_webhook","delete_messages","timeout"].map(p=>`<option value="${p}" ${data.punish===p?"selected":""}>${p}</option>`).join("")}</select></div>
       <button type="button" class="btn-primary" id="th-save">儲存此門檻</button>
       <p class="note" id="th-msg">${gid?"伺服器 "+gid:"請先選擇伺服器"}</p>`;
     document.getElementById("th-save").onclick = async ()=>{
@@ -588,50 +556,46 @@ async function renderThresholdDetail(key){
         msg.className="note ok"; msg.textContent="已儲存";
       } catch(e){ msg.className="note err"; msg.textContent="儲存失敗："+e.message; }
     };
-  } catch(e){
-    box.innerHTML = `<p class="note err">${escapeHtml(e.message)}</p>`;
-  }
+  } catch(e){ box.innerHTML = `<p class="note err">${escapeHtml(e.message)}</p>`; }
 }
 
 async function renderSettings(){
   const sess = getSession();
-  if (!isAdmin(sess && sess.user)){
-    location.hash = "#/";
-    return;
-  }
+  if (!isAdmin(sess && sess.user)){ location.hash = "#/"; return; }
   const page = document.getElementById("page");
   page.innerHTML = `
     <h1>API 設定</h1>
-    <p class="muted">僅網站管理員可見。密鑰只存在此瀏覽器，不會上傳到靜態網站。</p>
+    <p class="muted">僅網站管理員可見。</p>
     <div class="card">
-      <div class="field">
-        <label>API 根網址</label>
-        <input type="url" id="api" placeholder="https://testmeow.lunafy.dev"/>
-        <div class="hint">不要加 /api 結尾。預設 ${API_DEFAULT}</div>
-      </div>
-      <div class="field">
-        <label>PANEL_API_SECRET</label>
-        <input type="password" id="secret" autocomplete="off"/>
-        <div class="hint">與機器人主機環境變數相同；寫入門檻時需要。</div>
-      </div>
+      <div class="field"><label>API 根網址</label>
+        <input type="url" id="api"/><div class="hint">預設 ${API_DEFAULT}</div></div>
+      <div class="field"><label>PANEL_API_SECRET</label>
+        <input type="password" id="secret" autocomplete="off"/></div>
       <button type="button" class="btn-primary" id="save-api">儲存並測試</button>
       <p class="note" id="api-note"></p>
     </div>`;
-  const api = document.getElementById("api");
-  const secret = document.getElementById("secret");
+  const api = document.getElementById("api"), secret = document.getElementById("secret");
   api.value = localStorage.getItem("TESTMEOW_STATS_API") || API_DEFAULT;
   secret.value = localStorage.getItem("TESTMEOW_PANEL_SECRET") || "";
   document.getElementById("save-api").onclick = async ()=>{
-    localStorage.setItem("TESTMEOW_STATS_API", api.value.trim().replace(/\/$/,""));
-    localStorage.setItem("TESTMEOW_PANEL_SECRET", secret.value.trim());
     const note = document.getElementById("api-note");
+    const root = (api.value || "").trim().replace(/\/$/,"");
+    if (!root) {
+      note.className = "note err";
+      note.textContent = "請填入 API 根網址，例如 https://testmeow.lunafy.dev";
+      return;
+    }
+    localStorage.setItem("TESTMEOW_STATS_API", root);
+    localStorage.setItem("TESTMEOW_PANEL_SECRET", secret.value.trim());
+    note.className = "note";
+    note.textContent = "測試連線中… " + root + "/api/public";
     try {
       const d = await apiGet("/api/public");
       note.className = "note ok";
-      note.textContent = "連線成功 · 伺服器 " + d.guilds + " · " + (d.version||"");
+      note.textContent = "連線成功 · 伺服器 " + d.guilds + " · 成員 " + d.members + " · " + (d.version||"") + " · 已寫入瀏覽器並在重新整理後保留";
     } catch(e){
       note.className = "note err";
-      note.textContent = "失敗：" + e.message;
+      note.textContent = "連線失敗：" + (e && e.message ? e.message : e) + "。請確認網址可開啟、CORS 允許 panel.testmeow.cc.cd，且機器人 PANEL_API 已啟用。";
     }
   };
 }
@@ -639,13 +603,8 @@ async function renderSettings(){
 async function render(){
   const r = route();
   setActiveNav();
-  const page = document.getElementById("page");
-  if (!page) return;
   const sess = getSession();
-  if (r.startsWith("/settings") && !isAdmin(sess && sess.user)){
-    location.hash = "#/";
-    return;
-  }
+  if (r.startsWith("/settings") && !isAdmin(sess && sess.user)){ location.hash = "#/"; return; }
   let m = r.match(/^\/guild\/(\d+)$/);
   if (m){ await renderGuildSettings(m[1]); return; }
   m = r.match(/^\/thresholds\/([a-z0-9_]+)$/);
@@ -666,7 +625,7 @@ function getSession(){ try { return JSON.parse(localStorage.getItem("TESTMEOW_DI
 function setSession(o){ localStorage.setItem("TESTMEOW_DISCORD_SESSION", JSON.stringify(o)); }
 function clearSession(){ localStorage.removeItem("TESTMEOW_DISCORD_SESSION"); sessionStorage.removeItem("TESTMEOW_USER_GUILDS"); }
 async function fetchMe(token, type){
-  const res = await fetch("https://discord.com/api/users/@me", { headers: { Authorization: type + " " + token } });
+  const res = await fetch("https://discord.com/api/users/@me", { headers: { Authorization: (type||"Bearer") + " " + token } });
   if (!res.ok) throw new Error("auth");
   return res.json();
 }
@@ -683,6 +642,12 @@ function showApp(user){
   else navSet.classList.add("hidden");
   render();
 }
+function goOAuth(){
+  document.getElementById("view-login").classList.remove("hidden");
+  document.getElementById("view-app").classList.add("hidden");
+  document.getElementById("btn-login").href = AUTH_URL;
+  location.href = AUTH_URL;
+}
 function setupMobile(){
   const sb = document.getElementById("sidebar");
   const ov = document.getElementById("overlay");
@@ -694,17 +659,16 @@ function setupMobile(){
 }
 async function boot(){
   document.getElementById("btn-login").href = AUTH_URL;
-  document.getElementById("btn-logout").onclick = ()=>{ clearSession(); location.href = location.origin + "/"; };
+  document.getElementById("btn-logout").onclick = ()=>{ clearSession(); location.href = AUTH_URL; };
   setupMobile();
-  if (!localStorage.getItem("TESTMEOW_STATS_API")){
-    localStorage.setItem("TESTMEOW_STATS_API", API_DEFAULT);
-  }
+  if (!localStorage.getItem("TESTMEOW_STATS_API")) localStorage.setItem("TESTMEOW_STATS_API", API_DEFAULT);
   const tok = parseHashToken();
   if (tok){
     try {
       const me = await fetchMe(tok.token, tok.type);
       setSession({ token: tok.token, type: tok.type, user: me });
-      history.replaceState(null, "", location.pathname + "#/");
+      history.replaceState(null, "", location.pathname + location.search + "#/");
+      await apiPost("/api/panel/login", {});
       showApp(me);
       return;
     } catch(e){ clearSession(); }
@@ -718,8 +682,7 @@ async function boot(){
       return;
     } catch(e){ clearSession(); }
   }
-  document.getElementById("view-login").classList.remove("hidden");
-  document.getElementById("view-app").classList.add("hidden");
+  goOAuth();
 }
 window.addEventListener("hashchange", ()=>{
   if (!document.getElementById("view-app").classList.contains("hidden")) render();

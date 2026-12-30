@@ -212,24 +212,32 @@
 
     <h2>常見問題</h2>
     <details class="faq">
-      <summary>為什麼官網數字都是「—」？</summary>
-      <p>官網在 Cloudflare Pages，機器人在另一台主機。Pages 讀不到機器人內部的 8787 端口，必須另外架 <code>api</code> 網域（Worker / Tunnel）指到機器人的 <code>/api/public</code>，或在控制面板手動填入 API 網址。</p>
+      <summary>怎麼邀請測試喵進伺服器？</summary>
+      <p>點右上角「邀請機器人」，用 Discord 登入後選擇要加入的伺服器並完成授權。建議一次給予訊息管理、語音連接／說話、管理身分組、踢出／封鎖成員等權限，防炸與音樂才能正常運作。</p>
     </details>
     <details class="faq">
-      <summary>條款、隱私可以開，為什麼 /api/public 不行？</summary>
-      <p><code>/terms</code>、<code>/privacy</code> 是靜態網頁；<code>/api/public</code> 是機器人程式提供的接口，不會出現在 Pages 專案裡。</p>
+      <summary>需要開哪些權限？</summary>
+      <p>基本：讀取／發送訊息、嵌入連結、管理訊息。音樂：連接語音、說話、使用語音活動。防炸／管理：管理頻道、管理身分組、踢出與封鎖成員、管理 Webhook。權限不足時部分指令會失敗或無法自動處置。</p>
     </details>
     <details class="faq">
-      <summary>控制面板要怎麼連上機器人？</summary>
-      <p>到 <a href="https://panel.testmeow.cc.cd/">控制面板</a>，在「API 位址」填入可公開存取的機器人 API（例如 <code>https://api.你的網域</code>），按儲存後重新整理。機器人需已啟用面板 API（port 8787）。</p>
+      <summary>防炸／防洗版怎麼開？門檻怎麼調？</summary>
+      <p>在伺服器使用防炸相關指令或控制面板「防炸門檻」為各行為設定次數與秒數。也可設定通知頻道、是否私訊服主。門檻過嚴可能誤傷管理操作，可依伺服器習慣放寬。</p>
     </details>
     <details class="faq">
-      <summary>如何邀請測試喵？</summary>
-      <p>點右上角「邀請機器人」，在 Discord 授權後選擇伺服器即可。建議給予管理訊息、連接語音、管理身分組等所需權限。</p>
+      <summary>被誤踢／誤封鎖怎麼辦？</summary>
+      <p>請具管理員權限的人到伺服器設定手動解除封鎖或重新邀請成員。可把該帳號加入防炸白名單，並檢查近期是否觸發大量踢人、洗版等規則後再調整門檻。</p>
     </details>
     <details class="faq">
-      <summary>服務條款與隱私在哪？</summary>
-      <p><a href="/terms">服務條款 /terms</a>　·　<a href="/privacy">隱私政策 /privacy</a></p>
+      <summary>指令要怎麼用？</summary>
+      <p>在有測試喵的伺服器輸入 <code>/</code> 即可看到指令列表，也可用 <code>/help</code> 查看分類說明。音樂請先進入語音再 <code>/play</code>；AI 可直接 @測試喵 提問（需伺服器有開啟相關功能）。</p>
+    </details>
+    <details class="faq">
+      <summary>機器人顯示離線或沒反應？</summary>
+      <p>可能是維護、託管重啟或權限被改。請稍候再試；若長時間離線，到支援伺服器回報。語音沒聲音時請確認機器人有「連接／說話」權限，並重試 <code>/join</code> 或 <code>/play</code>。</p>
+    </details>
+    <details class="faq">
+      <summary>控制面板可以做什麼？</summary>
+      <p>登入後可查看你有管理權的伺服器、邀請機器人、調整該服防炸開關與門檻。僅網站管理員能變更 API 連線設定。</p>
     </details>
 
     <footer>
@@ -242,7 +250,7 @@
       const saved = localStorage.getItem("TESTMEOW_STATS_API");
       if (saved) return saved.replace(/\/$/, "");
       if (window.TESTMEOW_STATS_API) return String(window.TESTMEOW_STATS_API).replace(/\/$/, "");
-      return "";
+      return "https://testmeow.lunafy.dev";
     }
     function fmtNum(n) {
       if (n == null || n < 0) return "—";
@@ -260,13 +268,8 @@
     async function loadStats() {
       const note = document.getElementById("stats-note");
       const base = getApiBase();
-      if (!base) {
-        note.className = "note err";
-        note.innerHTML = "尚未設定 API 位址。請到 <a href=\"https://panel.testmeow.cc.cd/\">控制面板</a> 填入機器人公開 API（與 Cloudflare 分開託管時必填）。";
-        return;
-      }
       try {
-        const res = await fetch(base + "/api/public", { cache: "no-store" });
+        const res = await fetch(base + "/api/public", { cache: "no-store", mode: "cors" });
         if (!res.ok) throw new Error("HTTP " + res.status);
         const d = await res.json();
         document.getElementById("s-guilds").textContent = fmtNum(d.guilds);
@@ -277,7 +280,7 @@
         note.textContent = "已連線 · " + base + " · 約每 60 秒更新";
       } catch (e) {
         note.className = "note err";
-        note.textContent = "連線失敗：" + base + " （請確認機器人已開 API，且此網址可從外網開啟 /api/public）";
+        note.textContent = "連線失敗（" + base + "）：" + (e && e.message ? e.message : e) + "。若瀏覽器阻擋跨域，請確認 API CORS 允許 testmeow.cc.cd。";
       }
     }
     loadStats();
