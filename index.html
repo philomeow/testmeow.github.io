@@ -20,7 +20,9 @@
   <link rel="apple-touch-icon" href="/icon.png"/>
   <meta property="og:title" content="測試喵"/>
   <meta property="og:description" content="你的 Discord 伺服器好幫手"/>
-  <meta property="og:image" content="https://testmeow.cc.cd/icon.png"/>
+  <meta property="og:image" content="https://testmeow.cc.cd/banner.jpg"/>
+  <meta name="twitter:card" content="summary_large_image"/>
+  <meta name="twitter:image" content="https://testmeow.cc.cd/banner.jpg"/>
   <meta name="twitter:card" content="summary"/>
 
   <meta name="description" content="測試喵 Discord 機器人：音樂、防炸、客服工單、AI 生圖、驗證與更多。" />
@@ -155,7 +157,19 @@
     .hero-banner{width:100%;border-radius:16px;overflow:hidden;margin:0 0 22px;border:1px solid var(--line,#2a3348);line-height:0}
     .hero-banner img{width:100%;height:auto;display:block;object-fit:cover;max-height:320px}
     @media(max-width:600px){.hero-banner img{max-height:180px}}
-    </style>
+    
+    body{
+      background-color:#0b0e14;
+      background-image:linear-gradient(rgba(8,10,16,.72), rgba(8,10,16,.88)), url("/bg.jpg");
+      background-size:cover;
+      background-position:center center;
+      background-repeat:no-repeat;
+      background-attachment:fixed;
+    }
+
+  .wrap{position:relative;z-index:1}
+    .feat,.stat,.faq,header,.card{background:rgba(16,20,30,.82)!important;backdrop-filter:blur(8px)}
+  </style>
 </head>
 <body>
   <div class="wrap">
@@ -170,7 +184,6 @@
       </nav>
     </header>
 
-    <div class="hero-banner"><img src="/banner.jpg" alt="測試喵" width="1600" height="900" loading="eager"/></div>
     <section class="hero">
       <h1 data-i18n="hero_title">給伺服器的多功能 Discord 機器人</h1>
       <p class="lead" data-i18n="hero_lead">音樂、安全面板、身分驗證、日誌、狀態統計、備份、Minecraft、工單與 AI——一台搞定。</p>
