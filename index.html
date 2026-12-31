@@ -162,7 +162,7 @@
       <div class="stat"><div class="n" id="s-ping">—</div><div class="l">延遲</div></div>
       <div class="stat"><div class="n" id="s-ver">—</div><div class="l">版本</div></div>
     </section>
-    <p class="note" id="stats-note">正在讀取即時數據…（機器人與官網分開託管時，需設定 API 位址）</p>
+    <p class="note hidden" id="stats-note" style="display:none" aria-hidden="true"></p>
 
     <h2>功能一覽</h2>
     <div class="feat-grid">
@@ -266,23 +266,39 @@
       return m + "分";
     }
     async function loadStats() {
-      const note = document.getElementById("stats-note");
       const base = getApiBase();
       try {
         const res = await fetch(base + "/api/public", { cache: "no-store", mode: "cors" });
-        if (!res.ok) throw new Error("HTTP " + res.status);
+        if (!res.ok) return;
         const d = await res.json();
-        document.getElementById("s-guilds").textContent = fmtNum(d.guilds);
-        document.getElementById("s-members").textContent = fmtNum(d.members);
-        document.getElementById("s-ping").textContent = (d.latency_ms >= 0 ? d.latency_ms + "ms" : "—");
-        document.getElementById("s-ver").textContent = d.version || "—";
-        note.className = "note ok";
-        note.textContent = "";
-        note.style.display = "none";
+        const g = document.getElementById("s-guilds");
+        const m = document.getElementById("s-members");
+        const p = document.getElementById("s-ping");
+        const v = document.getElementById("s-ver");
+        if (g) g.textContent = fmtNum(d.guilds);
+        if (m) m.textContent = fmtNum(d.members);
+        if (p) p.textContent = (d.latency_ms >= 0 ? d.latency_ms + "ms" : "—");
+        if (v) v.textContent = d.version || "—";
+        try {
+          const f = d.features || {};
+          const hide = (sel) => { document.querySelectorAll(sel).forEach(el => { el.style.display = "none"; }); };
+          if (f.show_stats === false) hide(".stats, #stats-note");
+          if (f.show_features === false) hide(".features, #features, section.features, .feature-grid");
+          if (f.show_faq === false) hide(".faq, details.faq");
+          // invite / panel links: hide anchors containing text if disabled
+          if (f.show_invite === false) {
+            document.querySelectorAll("a").forEach(a => {
+              if ((a.textContent||"").indexOf("邀請") >= 0) a.style.display = "none";
+            });
+          }
+          if (f.show_panel_link === false) {
+            document.querySelectorAll("a").forEach(a => {
+              if ((a.getAttribute("href")||"").indexOf("panel") >= 0 || (a.textContent||"").indexOf("控制面板") >= 0) a.style.display = "none";
+            });
+          }
+        } catch (e2) {}
       } catch (e) {
-        note.className = "note err";
-        note.style.display = "";
-        note.textContent = "連線失敗（" + base + "）：" + (e && e.message ? e.message : e) + "。若瀏覽器阻擋跨域，請確認 API CORS 允許 testmeow.cc.cd。";
+        // 靜默失敗，數字維持 —
       }
     }
     loadStats();

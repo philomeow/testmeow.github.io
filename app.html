@@ -116,7 +116,14 @@ tr.clickable{cursor:pointer}tr.clickable:hover{background:rgba(255,255,255,.03)}
       <a href="#/" data-route="/">控制台</a>
       <a href="#/servers" data-route="/servers">我的伺服器</a>
       <a href="#/thresholds" data-route="/thresholds">防炸門檻</a>
+      <a href="#/modules" data-route="/modules">功能開關</a>
+      <a href="#/ai" data-route="/ai">AI 設定</a>
+      <a href="#/language" data-route="/language">語言</a>
+      <a href="#/welcome" data-route="/welcome">歡迎／離開</a>
+      <a href="#/diary" data-route="/diary">日誌頻道</a>
+      <a href="#/keywords" data-route="/keywords">關鍵字回覆</a>
       <a href="#/settings" data-route="/settings" id="nav-settings" class="hidden">API 設定</a>
+      <a href="#/site" data-route="/site" id="nav-site" class="hidden">官網功能</a>
     </nav>
     <div class="sidebar-foot"><button type="button" class="btn-logout" id="btn-logout">登出</button></div>
   </aside>
@@ -174,7 +181,7 @@ async function apiGet(path){
   const base = apiBase();
   if (!base) throw new Error("未設定 API 位址");
   // 公開狀態不強制帶自訂標頭，減少 CORS 預檢失敗
-  const publicPath = (path === "/api/public" || path === "/api/stats" || path === "/api/thresholds");
+  const publicPath = (path === "/api/public" || path === "/api/stats" || path === "/api/thresholds" || path === "/api/site-features");
   const headers = publicPath ? {} : authHeaders();
   let res;
   try {
@@ -256,6 +263,297 @@ async function fetchBotGuildIdsForUser(){
   }
 }
 
+
+async function ensureGuildSelect(selId){
+  const sel = document.getElementById(selId);
+  if (!sel) return;
+  const cur = getGuildId();
+  sel.innerHTML = '<option value="">選擇伺服器…</option>';
+  const sess = getSession();
+  const admin = isAdmin(sess && sess.user);
+  try {
+    const userGuilds = await fetchUserGuilds();
+    const managed = userGuilds.filter(canManage);
+    let list = managed;
+    if (admin) {
+      try {
+        const d = await apiGet("/api/guilds");
+        if (d.guilds && d.guilds.length) {
+          const byId = new Map(managed.map(g => [String(g.id), g]));
+          list = d.guilds.map(bg => byId.get(String(bg.id)) || { id: bg.id, name: bg.name });
+        }
+      } catch(e){}
+    } else {
+      try {
+        const d = await apiGet("/api/guilds");
+        const allowed = new Set((d.guilds||[]).map(g => String(g.id)));
+        list = managed.filter(g => allowed.has(String(g.id)));
+      } catch(e){}
+    }
+    list.forEach(g => {
+      const o = document.createElement("option");
+      o.value = g.id; o.textContent = g.name;
+      if (String(g.id) === String(cur)) o.selected = true;
+      sel.appendChild(o);
+    });
+  } catch(e){}
+  sel.onchange = () => { setGuildId(sel.value); render(); };
+}
+
+async function renderModules(){
+  const page = document.getElementById("page");
+  page.innerHTML = `
+    <h1>功能開關</h1>
+    <p class="muted">開關本伺服器的主要模組（需有管理權限）。</p>
+    <div class="card">
+      <div class="row" style="margin-bottom:12px"><select id="mod-guild" style="max-width:320px"></select></div>
+      <div id="mod-body"><p class="note">請先選擇伺服器</p></div>
+    </div>`;
+  await ensureGuildSelect("mod-guild");
+  const gid = getGuildId();
+  if (!gid) return;
+  const body = document.getElementById("mod-body");
+  body.innerHTML = '<p class="note">載入中…</p>';
+  try {
+    const d = await apiGet("/api/guild/" + gid + "/modules");
+    const m = d.modules || {};
+    body.innerHTML = `
+      <div class="field"><label>@提及 AI 回覆</label>
+        <select id="m-ai"><option value="1" ${m.ai_reply?"selected":""}>開啟</option><option value="0" ${!m.ai_reply?"selected":""}>關閉</option></select></div>
+      <div class="field"><label>伺服器處置私訊（警告／踢／ban）</label>
+        <select id="m-dm"><option value="1" ${m.server_dm?"selected":""}>開啟</option><option value="0" ${!m.server_dm?"selected":""}>關閉</option></select></div>
+      <div class="field"><label>歡迎訊息</label>
+        <select id="m-welcome"><option value="1" ${m.welcome?"selected":""}>開啟</option><option value="0" ${!m.welcome?"selected":""}>關閉</option></select></div>
+      <div class="field"><label>離開訊息</label>
+        <select id="m-leave"><option value="1" ${m.leave?"selected":""}>開啟</option><option value="0" ${!m.leave?"selected":""}>關閉</option></select></div>
+      <div class="field"><label>防炸偵測</label>
+        <select id="m-an"><option value="1" ${m.antinuke?"selected":""}>開啟</option><option value="0" ${!m.antinuke?"selected":""}>關閉</option></select></div>
+      <div class="field"><label>日誌頻道（diary）</label>
+        <select id="m-diary"><option value="1" ${m.diary?"selected":""}>開啟</option><option value="0" ${!m.diary?"selected":""}>關閉</option></select></div>
+      <button type="button" class="btn-primary" id="m-save">儲存</button>
+      <p class="note" id="m-msg"></p>
+      <p class="muted" style="margin-top:10px">語言：${escapeHtml(m.language||"zh_tw")} · AI 頻道：${m.ai_channel_id?escapeHtml(String(m.ai_channel_id)):"未設定"} · 關鍵字數：${m.keywords_count||0}</p>`;
+    document.getElementById("m-save").onclick = async () => {
+      const msg = document.getElementById("m-msg");
+      try {
+        await apiPatch("/api/guild/"+gid+"/modules", {
+          ai_reply: document.getElementById("m-ai").value==="1",
+          server_dm: document.getElementById("m-dm").value==="1",
+          welcome: document.getElementById("m-welcome").value==="1",
+          leave: document.getElementById("m-leave").value==="1",
+          antinuke: document.getElementById("m-an").value==="1",
+          diary: document.getElementById("m-diary").value==="1",
+        });
+        msg.className="note ok"; msg.textContent="已儲存";
+      } catch(e){ msg.className="note err"; msg.textContent=e.message; }
+    };
+  } catch(e){ body.innerHTML = `<p class="note err">${escapeHtml(e.message)}</p>`; }
+}
+
+async function renderAiPage(){
+  const page = document.getElementById("page");
+  page.innerHTML = `
+    <h1>AI 設定</h1>
+    <div class="card">
+      <div class="row" style="margin-bottom:12px"><select id="ai-guild" style="max-width:320px"></select></div>
+      <div id="ai-body"><p class="note">請先選擇伺服器</p></div>
+    </div>`;
+  await ensureGuildSelect("ai-guild");
+  const gid = getGuildId();
+  if (!gid) return;
+  const body = document.getElementById("ai-body");
+  try {
+    const d = await apiGet("/api/guild/"+gid+"/modules");
+    const m = d.modules || {};
+    body.innerHTML = `
+      <div class="field"><label>@提及 AI</label>
+        <select id="ai-on"><option value="1" ${m.ai_reply?"selected":""}>開啟</option><option value="0" ${!m.ai_reply?"selected":""}>關閉</option></select></div>
+      <div class="field"><label>免 @ AI 頻道 ID</label>
+        <input type="text" id="ai-ch" value="${escapeHtml(String(m.ai_channel_id||""))}" placeholder="頻道雪花 ID"/></div>
+      <div class="field"><label>免 @ 頻道狀態</label>
+        <select id="ai-ch-on"><option value="1" ${m.ai_channel_enabled?"selected":""}>開啟</option><option value="0" ${!m.ai_channel_enabled?"selected":""}>關閉</option></select></div>
+      <button type="button" class="btn-primary" id="ai-save">儲存</button>
+      <p class="note" id="ai-msg"></p>`;
+    document.getElementById("ai-save").onclick = async () => {
+      const msg = document.getElementById("ai-msg");
+      try {
+        await apiPatch("/api/guild/"+gid+"/modules", {
+          ai_reply: document.getElementById("ai-on").value==="1",
+          ai_channel_id: document.getElementById("ai-ch").value.trim() || null,
+          ai_channel_enabled: document.getElementById("ai-ch-on").value==="1",
+        });
+        msg.className="note ok"; msg.textContent="已儲存";
+      } catch(e){ msg.className="note err"; msg.textContent=e.message; }
+    };
+  } catch(e){ body.innerHTML = `<p class="note err">${escapeHtml(e.message)}</p>`; }
+}
+
+async function renderLanguagePage(){
+  const page = document.getElementById("page");
+  page.innerHTML = `
+    <h1>伺服器語言</h1>
+    <div class="card">
+      <div class="row" style="margin-bottom:12px"><select id="lang-guild" style="max-width:320px"></select></div>
+      <div id="lang-body"></div>
+    </div>`;
+  await ensureGuildSelect("lang-guild");
+  const gid = getGuildId();
+  if (!gid) { document.getElementById("lang-body").innerHTML='<p class="note">請先選擇伺服器</p>'; return; }
+  try {
+    const d = await apiGet("/api/guild/"+gid+"/modules");
+    const cur = (d.modules||{}).language || "zh_tw";
+    const opts = [["zh_tw","繁體中文"],["zh_cn","简体中文"],["en","English"],["fr","Français"]];
+    document.getElementById("lang-body").innerHTML = `
+      <div class="field"><label>回覆語言</label>
+        <select id="lang-sel">${opts.map(([k,v])=>`<option value="${k}" ${cur===k?"selected":""}>${v}</option>`).join("")}</select></div>
+      <button type="button" class="btn-primary" id="lang-save">儲存</button>
+      <p class="note" id="lang-msg"></p>`;
+    document.getElementById("lang-save").onclick = async () => {
+      try {
+        await apiPatch("/api/guild/"+gid+"/modules", { language: document.getElementById("lang-sel").value });
+        document.getElementById("lang-msg").className="note ok";
+        document.getElementById("lang-msg").textContent="已更新語言";
+      } catch(e){ document.getElementById("lang-msg").className="note err"; document.getElementById("lang-msg").textContent=e.message; }
+    };
+  } catch(e){ document.getElementById("lang-body").innerHTML=`<p class="note err">${escapeHtml(e.message)}</p>`; }
+}
+
+async function renderWelcomePage(){
+  const page = document.getElementById("page");
+  page.innerHTML = `
+    <h1>歡迎／離開</h1>
+    <div class="card">
+      <div class="row" style="margin-bottom:12px"><select id="w-guild" style="max-width:320px"></select></div>
+      <div id="w-body"></div>
+    </div>`;
+  await ensureGuildSelect("w-guild");
+  const gid = getGuildId();
+  if (!gid) { document.getElementById("w-body").innerHTML='<p class="note">請先選擇伺服器</p>'; return; }
+  try {
+    const d = await apiGet("/api/guild/"+gid+"/modules");
+    const m = d.modules||{};
+    document.getElementById("w-body").innerHTML = `
+      <div class="field"><label>歡迎訊息</label>
+        <select id="w-on"><option value="1" ${m.welcome?"selected":""}>開啟</option><option value="0" ${!m.welcome?"selected":""}>關閉</option></select>
+        <div class="hint">頻道 ID：${escapeHtml(String(m.welcome_channel_id||"未設定"))}</div></div>
+      <div class="field"><label>離開訊息</label>
+        <select id="l-on"><option value="1" ${m.leave?"selected":""}>開啟</option><option value="0" ${!m.leave?"selected":""}>關閉</option></select>
+        <div class="hint">頻道 ID：${escapeHtml(String(m.leave_channel_id||"未設定"))}</div></div>
+      <button type="button" class="btn-primary" id="w-save">儲存開關</button>
+      <p class="note" id="w-msg"></p>
+      <p class="muted">完整文案請在 Discord 用 /welcome-set 等指令編輯。</p>`;
+    document.getElementById("w-save").onclick = async () => {
+      try {
+        await apiPatch("/api/guild/"+gid+"/modules", {
+          welcome: document.getElementById("w-on").value==="1",
+          leave: document.getElementById("l-on").value==="1",
+        });
+        document.getElementById("w-msg").className="note ok";
+        document.getElementById("w-msg").textContent="已儲存";
+      } catch(e){ document.getElementById("w-msg").className="note err"; document.getElementById("w-msg").textContent=e.message; }
+    };
+  } catch(e){ document.getElementById("w-body").innerHTML=`<p class="note err">${escapeHtml(e.message)}</p>`; }
+}
+
+async function renderDiaryPage(){
+  const page = document.getElementById("page");
+  page.innerHTML = `
+    <h1>日誌頻道</h1>
+    <div class="card">
+      <div class="row" style="margin-bottom:12px"><select id="d-guild" style="max-width:320px"></select></div>
+      <div id="d-body"></div>
+    </div>`;
+  await ensureGuildSelect("d-guild");
+  const gid = getGuildId();
+  if (!gid) { document.getElementById("d-body").innerHTML='<p class="note">請先選擇伺服器</p>'; return; }
+  try {
+    const d = await apiGet("/api/guild/"+gid+"/modules");
+    const m = d.modules||{};
+    document.getElementById("d-body").innerHTML = `
+      <div class="field"><label>狀態</label>
+        <select id="d-on"><option value="1" ${m.diary?"selected":""}>啟用</option><option value="0" ${!m.diary?"selected":""}>關閉</option></select></div>
+      <div class="field"><label>日誌頻道 ID</label>
+        <input type="text" id="d-ch" value="${escapeHtml(String(m.diary_channel_id||""))}"/></div>
+      <button type="button" class="btn-primary" id="d-save">儲存</button>
+      <p class="note" id="d-msg"></p>`;
+    document.getElementById("d-save").onclick = async () => {
+      try {
+        await apiPatch("/api/guild/"+gid+"/modules", {
+          diary: document.getElementById("d-on").value==="1",
+          diary_channel_id: document.getElementById("d-ch").value.trim() || null,
+        });
+        document.getElementById("d-msg").className="note ok";
+        document.getElementById("d-msg").textContent="已儲存";
+      } catch(e){ document.getElementById("d-msg").className="note err"; document.getElementById("d-msg").textContent=e.message; }
+    };
+  } catch(e){ document.getElementById("d-body").innerHTML=`<p class="note err">${escapeHtml(e.message)}</p>`; }
+}
+
+async function renderKeywordsPage(){
+  const page = document.getElementById("page");
+  page.innerHTML = `
+    <h1>關鍵字回覆</h1>
+    <div class="card">
+      <div class="row" style="margin-bottom:12px"><select id="k-guild" style="max-width:320px"></select></div>
+      <div id="k-body"></div>
+    </div>`;
+  await ensureGuildSelect("k-guild");
+  const gid = getGuildId();
+  if (!gid) { document.getElementById("k-body").innerHTML='<p class="note">請先選擇伺服器</p>'; return; }
+  try {
+    const d = await apiGet("/api/guild/"+gid+"/keywords");
+    const list = d.keywords || [];
+    let html = `<p class="muted">共 ${list.length} 組。新增／刪除請用 Discord 指令，此處供查看。</p>`;
+    if (!list.length) html += '<p class="note">尚未設定關鍵字</p>';
+    else {
+      html += '<table><thead><tr><th>關鍵字</th><th>回覆預覽</th></tr></thead><tbody>';
+      list.forEach(item => {
+        const k = typeof item === 'string' ? item : (item.key||item.keyword||'');
+        const v = typeof item === 'string' ? '' : (item.reply||item.response||'');
+        html += `<tr><td><code>${escapeHtml(k)}</code></td><td>${escapeHtml(String(v).slice(0,80))}</td></tr>`;
+      });
+      html += '</tbody></table>';
+    }
+    document.getElementById("k-body").innerHTML = html;
+  } catch(e){ document.getElementById("k-body").innerHTML=`<p class="note err">${escapeHtml(e.message)}</p>`; }
+}
+
+async function renderSiteFeatures(){
+  const sess = getSession();
+  if (!isAdmin(sess && sess.user)){ location.hash="#/"; return; }
+  const page = document.getElementById("page");
+  page.innerHTML = `
+    <h1>官網功能開關</h1>
+    <p class="muted">控制官網顯示哪些區塊（之後可逐步在官網停用）。僅網站管理員。</p>
+    <div class="card" id="site-body"><p class="note">載入中…</p></div>`;
+  try {
+    const d = await apiGet("/api/site-features");
+    const f = d.features || {};
+    const keys = [
+      ["show_stats","顯示即時數據"],
+      ["show_features","顯示功能介紹"],
+      ["show_faq","顯示常見問題"],
+      ["show_invite","顯示邀請按鈕"],
+      ["show_panel_link","顯示控制面板連結"],
+    ];
+    let html = keys.map(([k,label]) => `
+      <div class="field"><label>${label}</label>
+        <select id="sf-${k}"><option value="1" ${f[k]!==false?"selected":""}>開啟</option>
+        <option value="0" ${f[k]===false?"selected":""}>關閉</option></select></div>`).join("");
+    html += `<button type="button" class="btn-primary" id="sf-save">儲存</button><p class="note" id="sf-msg"></p>`;
+    document.getElementById("site-body").innerHTML = html;
+    document.getElementById("sf-save").onclick = async () => {
+      const body = {};
+      keys.forEach(([k]) => { body[k] = document.getElementById("sf-"+k).value === "1"; });
+      try {
+        await apiPatch("/api/site-features", body);
+        document.getElementById("sf-msg").className="note ok";
+        document.getElementById("sf-msg").textContent="已儲存（官網下次讀取 /api/public 或 /api/site-features 會套用）";
+      } catch(e){ document.getElementById("sf-msg").className="note err"; document.getElementById("sf-msg").textContent=e.message; }
+    };
+  } catch(e){ document.getElementById("site-body").innerHTML=`<p class="note err">${escapeHtml(e.message)}</p>`; }
+}
+
 async function renderDashboard(){
   const page = document.getElementById("page");
   const sess = getSession();
@@ -269,6 +567,9 @@ async function renderDashboard(){
         <a class="btn-primary" href="#/servers">我的伺服器</a>
         <a class="btn-ghost" href="${INVITE_URL}" target="_blank" rel="noopener">邀請機器人</a>
         <a class="btn-ghost" href="#/thresholds">防炸門檻</a>
+        <a class="btn-ghost" href="#/modules">功能開關</a>
+        <a class="btn-ghost" href="#/ai">AI</a>
+        <a class="btn-ghost" href="#/keywords">關鍵字</a>
       </div>
     </div>
     <div class="stats">
@@ -604,13 +905,20 @@ async function render(){
   const r = route();
   setActiveNav();
   const sess = getSession();
-  if (r.startsWith("/settings") && !isAdmin(sess && sess.user)){ location.hash = "#/"; return; }
+  if ((r.startsWith("/settings") || r.startsWith("/site")) && !isAdmin(sess && sess.user)){ location.hash = "#/"; return; }
   let m = r.match(/^\/guild\/(\d+)$/);
   if (m){ await renderGuildSettings(m[1]); return; }
   m = r.match(/^\/thresholds\/([a-z0-9_]+)$/);
   if (m){ await renderThresholdDetail(m[1]); return; }
   if (r.startsWith("/servers")){ await renderServers(); return; }
   if (r.startsWith("/thresholds")){ await renderThresholdsList(); return; }
+  if (r.startsWith("/modules")){ await renderModules(); return; }
+  if (r.startsWith("/ai")){ await renderAiPage(); return; }
+  if (r.startsWith("/language")){ await renderLanguagePage(); return; }
+  if (r.startsWith("/welcome")){ await renderWelcomePage(); return; }
+  if (r.startsWith("/diary")){ await renderDiaryPage(); return; }
+  if (r.startsWith("/keywords")){ await renderKeywordsPage(); return; }
+  if (r.startsWith("/site")){ await renderSiteFeatures(); return; }
   if (r.startsWith("/settings")){ await renderSettings(); return; }
   await renderDashboard();
 }
@@ -638,8 +946,14 @@ function showApp(user){
     ? "https://cdn.discordapp.com/avatars/"+user.id+"/"+user.avatar+".png?size=64"
     : "https://cdn.discordapp.com/embed/avatars/0.png";
   const navSet = document.getElementById("nav-settings");
-  if (isAdmin(user)) navSet.classList.remove("hidden");
-  else navSet.classList.add("hidden");
+  const navSite = document.getElementById("nav-site");
+  if (isAdmin(user)) {
+    navSet.classList.remove("hidden");
+    if (navSite) navSite.classList.remove("hidden");
+  } else {
+    navSet.classList.add("hidden");
+    if (navSite) navSite.classList.add("hidden");
+  }
   render();
 }
 function goOAuth(){
