@@ -127,8 +127,18 @@ tr.clickable{cursor:pointer}tr.clickable:hover{background:rgba(255,255,255,.03)}
       <div class="sec" id="sec-admin" class="hidden">管理員</div>
       <a href="#/settings" data-route="/settings" id="nav-settings" class="hidden">API 設定</a>
       <a href="#/site" data-route="/site" id="nav-site" class="hidden">官網顯示</a>
+      <a href="#/webhook" data-route="/webhook" id="nav-webhook" class="hidden">網站通知 Webhook</a>
     </nav>
-    <div class="sidebar-foot"><button type="button" class="btn-logout" id="btn-logout">登出</button></div>
+    <div class="sidebar-foot">
+      <div style="margin-bottom:10px">
+        <label for="panel-lang" class="muted" style="display:block;font-size:.75rem;margin-bottom:4px">語言 / Language</label>
+        <select id="panel-lang" style="width:100%;max-width:none">
+          <option value="zh_tw">繁體中文</option>
+          <option value="en">English</option>
+        </select>
+      </div>
+      <button type="button" class="btn-logout" id="btn-logout">登出</button>
+    </div>
   </aside>
   <div class="main">
     <div class="topbar"><button type="button" class="menu-btn" id="menu-btn">選單</button><strong>測試喵面板</strong></div>
@@ -227,7 +237,13 @@ function canManage(g){
   } catch(e){ return false; }
 }
 function guildIcon(g){
-  if (g && g.icon) return "https://cdn.discordapp.com/icons/" + g.id + "/" + g.icon + ".png?size=64";
+  if (!g) return "";
+  if (g.icon_url) return g.icon_url;
+  if (g.icon) {
+    const hash = String(g.icon);
+    if (hash.startsWith("http")) return hash;
+    return "https://cdn.discordapp.com/icons/" + g.id + "/" + hash + ".png?size=64";
+  }
   return "";
 }
 function fmtUptime(sec){
@@ -272,6 +288,115 @@ async function fetchBotGuildIds(){
     return { set: null, list: [] };
   }
 }
+
+
+const PANEL_I18N = {
+  zh_tw: {
+    nav_dash: "控制台", nav_servers: "選擇伺服器", nav_guild: "功能總覽",
+    nav_th: "防炸門檻", nav_mod: "功能開關", nav_ai: "AI", nav_welcome: "歡迎／離開",
+    nav_diary: "日誌", nav_lang: "語言", nav_kw: "關鍵字",
+    nav_api: "API 設定", nav_site: "官網顯示", nav_wh: "網站通知 Webhook", logout: "登出",
+  },
+  en: {
+    nav_dash: "Dashboard", nav_servers: "Servers", nav_guild: "Overview",
+    nav_th: "Anti-raid", nav_mod: "Modules", nav_ai: "AI", nav_welcome: "Welcome",
+    nav_diary: "Logs", nav_lang: "Language", nav_kw: "Keywords",
+    nav_api: "API settings", nav_site: "Site display", nav_wh: "Site webhook", logout: "Log out",
+  }
+};
+function applyPanelLang(lang){
+  lang = lang === "en" ? "en" : "zh_tw";
+  localStorage.setItem("TESTMEOW_SITE_LANG", lang);
+  const d = PANEL_I18N[lang] || PANEL_I18N.zh_tw;
+  const map = [
+    ['[data-route="/"]', d.nav_dash],
+    ['[data-route="/servers"]', d.nav_servers],
+    ['[data-route="/guild"]', d.nav_guild],
+    ['[data-route="/thresholds"]', d.nav_th],
+    ['[data-route="/modules"]', d.nav_mod],
+    ['[data-route="/ai"]', d.nav_ai],
+    ['[data-route="/welcome"]', d.nav_welcome],
+    ['[data-route="/diary"]', d.nav_diary],
+    ['[data-route="/language"]', d.nav_lang],
+    ['[data-route="/keywords"]', d.nav_kw],
+    ['[data-route="/settings"]', d.nav_api],
+    ['[data-route="/site"]', d.nav_site],
+    ['[data-route="/webhook"]', d.nav_wh],
+  ];
+  map.forEach(([sel, text])=>{
+    const el = document.querySelector("#side-nav a"+sel);
+    if (el) el.textContent = text;
+  });
+  const lo = document.getElementById("btn-logout");
+  if (lo) lo.textContent = d.logout;
+  const pl = document.getElementById("panel-lang");
+  if (pl) pl.value = lang;
+}
+
+async function renderWebhook(){
+  const sess = getSession();
+  if (!isAdmin(sess && sess.user)){ location.hash="#/"; return; }
+  const page = document.getElementById("page");
+  page.innerHTML = `
+    <h1>網站通知 Webhook</h1>
+    <div class="card">
+      <p class="muted">設定 Discord Webhook 後，控制面板登入等事件會推送到該頻道。網址只存在機器人端，不會寫進公開網站檔案。</p>
+      <div class="field"><label>Webhook URL</label>
+        <input type="password" id="wh-url" placeholder="https://discord.com/api/webhooks/..." autocomplete="off"/>
+        <div class="hint" id="wh-hint">載入中…</div></div>
+      <div class="row">
+        <button type="button" class="btn-primary" id="wh-save">儲存</button>
+        <button type="button" class="btn-ghost" id="wh-test">發送測試</button>
+        <button type="button" class="btn-ghost" id="wh-clear">清除</button>
+      </div>
+      <p class="note" id="wh-msg"></p>
+    </div>`;
+  try {
+    const d = await apiGet("/api/site-webhook");
+    document.getElementById("wh-hint").textContent = d.configured
+      ? ("已設定 · " + (d.masked || ""))
+      : "尚未設定";
+  } catch(e){
+    document.getElementById("wh-hint").textContent = "讀取失敗：" + e.message;
+  }
+  document.getElementById("wh-save").onclick = async ()=>{
+    try {
+      await apiPatch("/api/site-webhook", { webhook_url: document.getElementById("wh-url").value.trim() });
+      document.getElementById("wh-msg").className = "note ok";
+      document.getElementById("wh-msg").textContent = "已儲存";
+      document.getElementById("wh-url").value = "";
+      const d = await apiGet("/api/site-webhook");
+      document.getElementById("wh-hint").textContent = d.configured ? ("已設定 · " + (d.masked||"")) : "尚未設定";
+    } catch(e){
+      document.getElementById("wh-msg").className = "note err";
+      document.getElementById("wh-msg").textContent = e.message;
+    }
+  };
+  document.getElementById("wh-clear").onclick = async ()=>{
+    try {
+      await apiPatch("/api/site-webhook", { webhook_url: "" });
+      document.getElementById("wh-msg").className = "note ok";
+      document.getElementById("wh-msg").textContent = "已清除";
+      document.getElementById("wh-hint").textContent = "尚未設定";
+    } catch(e){
+      document.getElementById("wh-msg").className = "note err";
+      document.getElementById("wh-msg").textContent = e.message;
+    }
+  };
+  document.getElementById("wh-test").onclick = async ()=>{
+    try {
+      const base = apiBase();
+      const res = await fetch(base + "/api/site-webhook/test", { method:"POST", headers: authHeaders({jsonBody:true}), body: "{}" });
+      if (!res.ok) throw new Error("HTTP " + res.status);
+      document.getElementById("wh-msg").className = "note ok";
+      document.getElementById("wh-msg").textContent = "測試訊息已送出，請查看 Discord 頻道";
+    } catch(e){
+      document.getElementById("wh-msg").className = "note err";
+      document.getElementById("wh-msg").textContent = e.message;
+    }
+  };
+}
+
 
 async function renderDashboard(){
   const page = document.getElementById("page");
@@ -329,11 +454,29 @@ async function renderServers(){
     const [guilds, botInfo] = await Promise.all([fetchUserGuilds(), fetchBotGuildIds()]);
     let managed = (guilds||[]).filter(canManage);
     const sess = getSession();
+    const botById = new Map((botInfo.list||[]).map(bg => [String(bg.id), bg]));
     if (isAdmin(sess && sess.user) && botInfo.list.length){
       const byId = new Map(managed.map(g => [String(g.id), g]));
-      managed = botInfo.list.map(bg => byId.get(String(bg.id)) || { id: bg.id, name: bg.name, icon: null, owner: false, permissions: "0" });
+      managed = botInfo.list.map(bg => {
+        const u = byId.get(String(bg.id));
+        if (u) {
+          if (!u.icon && (bg.icon || bg.icon_url)) {
+            u.icon = bg.icon || null;
+            u.icon_url = bg.icon_url || null;
+          }
+          return u;
+        }
+        return { id: bg.id, name: bg.name, icon: bg.icon || null, icon_url: bg.icon_url || null, owner: false, permissions: "0" };
+      });
     } else if (botInfo.set) {
       managed = managed.filter(g => botInfo.set.has(String(g.id)));
+      managed.forEach(g => {
+        const bg = botById.get(String(g.id));
+        if (bg && !g.icon) {
+          g.icon = bg.icon || null;
+          g.icon_url = bg.icon_url || null;
+        }
+      });
     }
     if (!managed.length){
       box.innerHTML = `<div class="card"><p class="muted">沒有可管理的伺服器。請先邀請測試喵並確認你有管理權限。</p>
@@ -677,7 +820,7 @@ async function render(){
   setActiveNav();
   paintGuildBar();
   const sess = getSession();
-  if ((r.startsWith("/settings")||r.startsWith("/site")) && !isAdmin(sess&&sess.user)){ location.hash="#/"; return; }
+  if ((r.startsWith("/settings")||r.startsWith("/site")||r.startsWith("/webhook")) && !isAdmin(sess&&sess.user)){ location.hash="#/"; return; }
   let m = r.match(/^\/thresholds\/([a-z0-9_]+)$/);
   if (m){ await renderThresholdDetail(m[1]); return; }
   if (r.startsWith("/servers")){ await renderServers(); return; }
@@ -689,6 +832,7 @@ async function render(){
   if (r.startsWith("/diary")){ await renderDiary(); return; }
   if (r.startsWith("/language")){ await renderLanguage(); return; }
   if (r.startsWith("/keywords")){ await renderKeywords(); return; }
+  if (r.startsWith("/webhook")){ await renderWebhook(); return; }
   if (r.startsWith("/site")){ await renderSite(); return; }
   if (r.startsWith("/settings")){ await renderSettings(); return; }
   await renderDashboard();
@@ -719,6 +863,8 @@ function showApp(user){
   const admin = isAdmin(user);
   document.getElementById("nav-settings").classList.toggle("hidden", !admin);
   document.getElementById("nav-site").classList.toggle("hidden", !admin);
+  const nw = document.getElementById("nav-webhook");
+  if (nw) nw.classList.toggle("hidden", !admin);
   const sec = document.getElementById("sec-admin");
   if (sec) sec.classList.toggle("hidden", !admin);
   render();
@@ -742,6 +888,13 @@ async function boot(){
   document.getElementById("btn-login").href = AUTH_URL;
   document.getElementById("btn-logout").onclick = ()=>{ clearSession(); location.href = AUTH_URL; };
   setupMobile();
+  const pl = document.getElementById("panel-lang");
+  if (pl){
+    const saved = localStorage.getItem("TESTMEOW_SITE_LANG") || "zh_tw";
+    pl.value = saved === "en" ? "en" : "zh_tw";
+    pl.addEventListener("change", ()=>{ applyPanelLang(pl.value); });
+    applyPanelLang(pl.value);
+  }
   if (!localStorage.getItem("TESTMEOW_STATS_API")) localStorage.setItem("TESTMEOW_STATS_API", API_DEFAULT);
   const tok = parseHashToken();
   if (tok){

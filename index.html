@@ -140,7 +140,11 @@
       font-size: 0.82rem; color: var(--muted); border: 1px solid var(--line);
       padding: 6px 12px; border-radius: 999px; background: rgba(255,255,255,0.03);
     }
-  </style>
+  .site-foot-lang{display:flex;align-items:center;gap:10px;justify-content:center;margin:28px 0 8px;flex-wrap:wrap}
+    .site-foot-lang label{font-size:.82rem;color:var(--muted)}
+    .site-foot-lang select{background:#0d121c;border:1px solid var(--line,#2a3348);color:var(--text,#e8eefc);
+      border-radius:10px;padding:8px 12px;font-size:.88rem;min-width:160px}
+    </style>
 </head>
 <body>
   <div class="wrap">
@@ -150,10 +154,6 @@
         <a href="https://discord.com/oauth2/authorize?client_id=1563364844932038708" target="_blank" rel="noopener"><span data-i18n="nav_invite">邀請機器人</span></a>
         <a href="/terms"><span data-i18n="nav_terms">服務條款</span></a>
         <a href="/privacy"><span data-i18n="nav_privacy">隱私政策</span></a>
-        <span class="lang-switch" id="lang-switch">
-        <button type="button" data-lang="zh_tw" class="active">繁中</button>
-        <button type="button" data-lang="en">EN</button>
-      </span>
       <a class="primary" href="https://panel.testmeow.cc.cd/" data-i18n="nav_panel">控制面板</a>
       </nav>
     </header>
@@ -327,52 +327,29 @@
     <h2 data-i18n="faq_h">常見問題</h2>
     <details class="faq">
       <summary>怎麼邀請測試喵進伺服器？</summary>
-      <p>點右上角「邀請機器人」，用 Discord 登入後選擇要加入的伺服器並完成授權。建議一次給予訊息管理、語音連接／說話、管理身分組、踢出／封鎖成員等權限，防炸與音樂才能正常運作。</p>
+      <p>點右上角「邀請機器人」，用 Discord 登入後選擇伺服器並完成授權。建議一併給予訊息、語音連接／說話、管理身分組、踢出／封鎖等權限。</p>
     </details>
     <details class="faq">
-      <summary>需要開哪些權限？</summary>
-      <p>基本：讀取／發送訊息、嵌入連結、管理訊息。音樂：連接語音、說話、使用語音活動。防炸／管理：管理頻道、管理身分組、踢出與封鎖成員、管理 Webhook。權限不足時部分指令會失敗或無法自動處置。</p>
+      <summary>防炸／門檻怎麼設定？</summary>
+      <p>在控制面板登入後選擇伺服器，到「防炸門檻」調整次數與秒數；「功能開關」可開關防炸偵測。</p>
     </details>
     <details class="faq">
-      <summary>防炸／防洗版怎麼開？門檻怎麼調？</summary>
-      <p>在伺服器使用防炸相關指令或控制面板「防炸門檻」為各行為設定次數與秒數。也可設定通知頻道、是否私訊服主。門檻過嚴可能誤傷管理操作，可依伺服器習慣放寬。</p>
+      <summary>指令與音樂怎麼用？</summary>
+      <p>在伺服器輸入 <code>/</code> 或用 <code>/help</code>。聽音樂請先進入語音再 <code>/play</code>；AI 可直接 @測試喵。</p>
     </details>
     <details class="faq">
-      <summary>被誤踢／誤封鎖怎麼辦？</summary>
-      <p>請具管理員權限的人到伺服器設定手動解除封鎖或重新邀請成員。可把該帳號加入防炸白名單，並檢查近期是否觸發大量踢人、洗版等規則後再調整門檻。</p>
+      <summary>機器人沒反應或離線？</summary>
+      <p>可能是維護、權限不足或節點異常。請稍候再試；長時間離線可到支援伺服器回報。</p>
     </details>
-    <details class="faq">
-      <summary>指令要怎麼用？</summary>
-      <p>在有測試喵的伺服器輸入 <code>/</code> 即可看到指令列表，也可用 <code>/help</code> 查看分類說明。音樂請先進入語音再 <code>/play</code>；AI 可直接 @測試喵 提問（需伺服器有開啟相關功能）。</p>
-    </details>
-    <details class="faq">
-      <summary>機器人顯示離線或沒反應？</summary>
-      <p>可能是維護、託管重啟或權限被改。請稍候再試；若長時間離線，到支援伺服器回報。語音沒聲音時請確認機器人有「連接／說話」權限，並重試 <code>/join</code> 或 <code>/play</code>。</p>
-    </details>
-    <details class="faq">
-      <summary>控制面板可以做什麼？</summary>
-      <p>登入後可查看你有管理權的伺服器、邀請機器人、調整該服防炸開關與門檻。僅網站管理員能變更 API 連線設定。</p>
-    </details>
+<footer>
+    <div class="site-foot-lang">
+      <label for="site-lang">Language / 語言</label>
+      <select id="site-lang">
+        <option value="zh_tw">繁體中文</option>
+        <option value="en">English</option>
+      </select>
+    </div>
 
-
-    <details class="faq">
-      <summary>音樂播不了或機器人一直退出語音？</summary>
-      <p>請確認機器人有「連接」「說話」權限，語音頻道沒有人數上限或地區限制。可再試 <code>/join</code> 或 <code>/play</code>；若仍失敗，可能是音樂節點暫時異常，稍後再試。</p>
-    </details>
-    <details class="faq">
-      <summary>如何設定 YouTube 發片通知？</summary>
-      <p>使用 <code>/setup-youtube-channel</code> 綁定 YouTube 頻道與通知用的文字頻道。機器人會定期檢查新片與開播並推播。</p>
-    </details>
-    <details class="faq">
-      <summary>支援哪些語言？</summary>
-      <p>可用 <code>/language</code> 切換繁中、簡中、英文、法文。會套用到指令回覆與說明（AI 對話內容暫不翻譯）。</p>
-    </details>
-    <details class="faq">
-      <summary>可以備份伺服器嗎？</summary>
-      <p>支援備份與還原頻道、身分組等結構。還原前請確認機器人有足夠管理權限，並了解還原會依序重建結構。</p>
-    </details>
-
-    <footer>
       <span>© 測試喵 · testmeow.cc.cd</span>
       <span><a href="https://panel.testmeow.cc.cd/">控制面板</a> · <a href="/terms"><span data-i18n="nav_terms">服務條款</span></a> · <a href="/privacy"><span data-i18n="nav_privacy">隱私政策</span></a></span>
     </footer>
@@ -479,19 +456,13 @@
       feat_gw_t: "抽獎與關鍵字",
       feat_gw_d: "限時抽獎、必備身分組；關鍵字觸發自動回覆。",
       faq_q1: "怎麼邀請測試喵進伺服器？",
-      faq_a1: "點右上角「邀請機器人」，用 Discord 登入後選擇要加入的伺服器並完成授權。建議一次給予訊息管理、語音連接／說話、管理身分組、踢出／封鎖成員等權限，防炸與音樂才能正常運作。",
-      faq_q2: "需要開哪些權限？",
-      faq_a2: "基本：讀取／發送訊息、嵌入連結、管理訊息。音樂：連接語音、說話。防炸／管理：管理頻道、管理身分組、踢出與封鎖成員。權限不足時部分指令會失敗。",
-      faq_q3: "防炸／防洗版怎麼開？門檻怎麼調？",
-      faq_a3: "使用防炸相關指令或控制面板「防炸門檻」設定次數與秒數。也可設定通知頻道、是否私訊服主。",
-      faq_q4: "被誤踢／誤封鎖怎麼辦？",
-      faq_a4: "請管理員手動解除封鎖或重新邀請。可把帳號加入防炸白名單，並檢查規則後調整門檻。",
-      faq_q5: "指令要怎麼用？",
-      faq_a5: "在伺服器輸入 / 可看到指令列表，也可用 /help。音樂請先進入語音再 /play；AI 可直接 @測試喵。",
-      faq_q6: "機器人顯示離線或沒反應？",
-      faq_a6: "可能是維護或權限被改。請稍候再試；長時間離線請到支援伺服器回報。",
-      faq_q7: "控制面板可以做什麼？",
-      faq_a7: "登入後可查看你有管理權的伺服器、調整防炸門檻、功能開關、AI、歡迎、日誌與語言等。",
+      faq_a1: "點右上角「邀請機器人」，用 Discord 登入後選擇伺服器並完成授權。建議一併給予訊息、語音連接／說話、管理身分組、踢出／封鎖等權限。",
+      faq_q2: "防炸／門檻怎麼設定？",
+      faq_a2: "在控制面板登入後選擇伺服器，到「防炸門檻」調整次數與秒數；「功能開關」可開關防炸偵測。",
+      faq_q3: "指令與音樂怎麼用？",
+      faq_a3: "在伺服器輸入 / 或用 /help。聽音樂請先進入語音再 /play；AI 可直接 @測試喵。",
+      faq_q4: "機器人沒反應或離線？",
+      faq_a4: "可能是維護、權限不足或節點異常。請稍候再試；長時間離線可到支援伺服器回報。",
     },
     en: {
       nav_panel: "Dashboard",
@@ -533,19 +504,13 @@
       feat_gw_t: "Giveaways & keywords",
       feat_gw_d: "Timed giveaways with required roles; keyword auto-replies.",
       faq_q1: "How do I invite Test Meow?",
-      faq_a1: "Click Invite bot, sign in with Discord, pick a server and authorize. Grant message, voice connect/speak, manage roles, kick/ban so anti-raid and music work.",
-      faq_q2: "What permissions are needed?",
-      faq_a2: "Basics: read/send messages, embeds, manage messages. Music: connect & speak. Anti-raid: manage channels/roles, kick & ban. Missing perms cause failed actions.",
-      faq_q3: "How do I enable anti-raid and thresholds?",
-      faq_a3: "Use anti-raid commands or the dashboard Thresholds page. You can set notify channel and DM owner options.",
-      faq_q4: "Someone was kicked/banned by mistake?",
-      faq_a4: "Have an admin unban or re-invite them. Add the user to the whitelist and review thresholds.",
-      faq_q5: "How do commands work?",
-      faq_a5: "Type / in a server with the bot, or use /help. Join a voice channel before /play; AI works via @Test Meow.",
-      faq_q6: "Bot offline or not responding?",
-      faq_a6: "Could be maintenance or missing permissions. Wait a bit; if it stays offline, report in the support server.",
-      faq_q7: "What can the dashboard do?",
-      faq_a7: "After login, manage servers you admin: thresholds, module toggles, AI, welcome, logs, language, and more.",
+      faq_a1: "Click Invite bot, sign in with Discord, pick a server and authorize. Grant message, voice, manage roles, kick/ban permissions when possible.",
+      faq_q2: "How do I set anti-raid thresholds?",
+      faq_a2: "Log into the dashboard, select a server, open Anti-raid to edit counts/seconds; Modules toggles anti-raid on/off.",
+      faq_q3: "How do commands and music work?",
+      faq_a3: "Type / in a server or use /help. Join voice before /play; AI works via @mention.",
+      faq_a4: "Could be maintenance, missing permissions, or a temporary node issue. Wait a bit or report in the support server.",
+      faq_q4: "Bot offline or not responding?",
     }
   };
 
@@ -563,8 +528,7 @@
     // FAQ details: rewrite by order if marked
     const faqs = document.querySelectorAll("details.faq");
     const pairs = [
-      ["faq_q1","faq_a1"],["faq_q2","faq_a2"],["faq_q3","faq_a3"],["faq_q4","faq_a4"],
-      ["faq_q5","faq_a5"],["faq_q6","faq_a6"],["faq_q7","faq_a7"]
+      ["faq_q1","faq_a1"],["faq_q2","faq_a2"],["faq_q3","faq_a3"],["faq_q4","faq_a4"]
     ];
     faqs.forEach((d,i)=>{
       if (!pairs[i]) return;
@@ -580,13 +544,13 @@
   }
 
   function init(){
-    const sw = document.getElementById("lang-switch");
-    if (!sw) return;
-    sw.querySelectorAll("button").forEach(b=>{
-      b.addEventListener("click", ()=> apply(b.getAttribute("data-lang")));
-    });
+    const sel = document.getElementById("site-lang");
+    if (!sel) return;
     const saved = localStorage.getItem("TESTMEOW_SITE_LANG") || "zh_tw";
-    apply(saved === "en" ? "en" : "zh_tw");
+    const lang = saved === "en" ? "en" : "zh_tw";
+    sel.value = lang;
+    sel.addEventListener("change", ()=> apply(sel.value === "en" ? "en" : "zh_tw"));
+    apply(lang);
   }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init);
   else init();
