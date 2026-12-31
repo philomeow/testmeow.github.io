@@ -116,12 +116,20 @@ tr.clickable{cursor:pointer}tr.clickable:hover{background:rgba(255,255,255,.03)}
       <a href="#/" data-route="/">控制台</a>
       <a href="#/servers" data-route="/servers">我的伺服器</a>
       <a href="#/thresholds" data-route="/thresholds">防炸門檻</a>
+      <a href="#/security" data-route="/security">安全面板</a>
       <a href="#/modules" data-route="/modules">功能開關</a>
       <a href="#/ai" data-route="/ai">AI 設定</a>
       <a href="#/language" data-route="/language">語言</a>
       <a href="#/welcome" data-route="/welcome">歡迎／離開</a>
       <a href="#/diary" data-route="/diary">日誌頻道</a>
       <a href="#/keywords" data-route="/keywords">關鍵字回覆</a>
+      <a href="#/music" data-route="/music">音樂</a>
+      <a href="#/verify" data-route="/verify">身分驗證</a>
+      <a href="#/backup" data-route="/backup">備份</a>
+      <a href="#/minecraft" data-route="/minecraft">Minecraft</a>
+      <a href="#/youtube" data-route="/youtube">YouTube</a>
+      <a href="#/counting" data-route="/counting">狀態統計</a>
+      <a href="#/ticket" data-route="/ticket">客服工單</a>
       <a href="#/settings" data-route="/settings" id="nav-settings" class="hidden">API 設定</a>
       <a href="#/site" data-route="/site" id="nav-site" class="hidden">官網功能</a>
     </nav>
@@ -554,6 +562,84 @@ async function renderSiteFeatures(){
   } catch(e){ document.getElementById("site-body").innerHTML=`<p class="note err">${escapeHtml(e.message)}</p>`; }
 }
 
+
+async function renderFeatureGuide(title, lines, panelHint){
+  const page = document.getElementById("page");
+  const gid = getGuildId();
+  page.innerHTML = `
+    <h1>${escapeHtml(title)}</h1>
+    <div class="card">
+      <div class="row" style="margin-bottom:12px"><select id="fg-guild" style="max-width:320px"></select></div>
+      <p class="muted">${escapeHtml(panelHint || "部分項目在 Discord 用指令操作；開關類可到「功能開關」。")}</p>
+      <ul style="margin:12px 0 0 18px;color:var(--muted);font-size:.9rem">
+        ${lines.map(l => `<li style="margin:6px 0"><code>${escapeHtml(l[0])}</code> — ${escapeHtml(l[1])}</li>`).join("")}
+      </ul>
+      <div class="row" style="margin-top:14px">
+        <a class="btn-primary" href="#/modules">功能開關</a>
+        <a class="btn-ghost" href="#/servers">選擇伺服器</a>
+      </div>
+      <p class="note" id="fg-note"></p>
+    </div>`;
+  await ensureGuildSelect("fg-guild");
+  if (getGuildId()) {
+    document.getElementById("fg-note").textContent = "目前伺服器 ID：" + getGuildId();
+  }
+}
+
+async function renderSecurityPage(){
+  await renderFeatureGuide("安全面板", [
+    ["/server-security-panel", "開啟安全面板（防炸、刷頻、連結等開關）"],
+    ["控制面板 · 防炸門檻", "調整各行為次數與秒數"],
+    ["控制面板 · 功能開關", "總開關防炸偵測"],
+  ], "安全相關以 Discord 面板與本站「防炸門檻／功能開關」為主。");
+  // also offer jump
+  const page = document.getElementById("page");
+  page.insertAdjacentHTML("beforeend", `<div class="card"><a class="btn-primary" href="#/thresholds">前往防炸門檻</a></div>`);
+}
+async function renderMusicPage(){
+  await renderFeatureGuide("音樂", [
+    ["/play", "點歌或網址"],
+    ["/nowplaying", "目前播放"],
+    ["/247", "24 小時掛機"],
+    ["/stop /leave", "停止或離開語音"],
+  ], "音樂請在語音頻道使用 Discord 指令。");
+}
+async function renderVerifyPage(){
+  await renderFeatureGuide("身分驗證", [
+    ["/verify-setup", "架設驗證面板（按鈕／算式）"],
+  ], "驗證面板在文字頻道發送；設定完成後成員點按鈕領身分組。");
+}
+async function renderBackupPage(){
+  await renderFeatureGuide("伺服器備份", [
+    ["/backup create", "建立備份"],
+    ["/backup restore", "還原備份"],
+  ], "還原需足夠管理權限，請謹慎操作。");
+}
+async function renderMinecraftPage(){
+  await renderFeatureGuide("Minecraft", [
+    ["/minecraft-search", "查伺服器狀態"],
+    ["/minecraft-info", "查玩家資訊"],
+    ["/minecraft-skin", "查皮膚"],
+  ], "在任一文字頻道使用即可。");
+}
+async function renderYoutubePage(){
+  await renderFeatureGuide("YouTube 通知", [
+    ["/setup-youtube-channel", "綁定 YouTube 與通知頻道"],
+    ["/youtube-info", "查頻道或影片資訊"],
+  ], "綁定後機器人會定時檢查新片／開播。");
+}
+async function renderCountingPage(){
+  await renderFeatureGuide("狀態統計頻道", [
+    ["/create-count-channels", "建立或移除計數語音頻道"],
+  ], "會建立總人數、成員、機器人、上線人數等語音頻道名稱。");
+}
+async function renderTicketPage(){
+  await renderFeatureGuide("客服工單", [
+    ["/ticket", "發送工單面板"],
+  ], "可選按鈕或選單開單；認領／關閉／刪除在工單頻道操作。");
+}
+
+
 async function renderDashboard(){
   const page = document.getElementById("page");
   const sess = getSession();
@@ -976,6 +1062,14 @@ async function render(){
   if (r.startsWith("/welcome")){ await renderWelcomePage(); return; }
   if (r.startsWith("/diary")){ await renderDiaryPage(); return; }
   if (r.startsWith("/keywords")){ await renderKeywordsPage(); return; }
+  if (r.startsWith("/security")){ await renderSecurityPage(); return; }
+  if (r.startsWith("/music")){ await renderMusicPage(); return; }
+  if (r.startsWith("/verify")){ await renderVerifyPage(); return; }
+  if (r.startsWith("/backup")){ await renderBackupPage(); return; }
+  if (r.startsWith("/minecraft")){ await renderMinecraftPage(); return; }
+  if (r.startsWith("/youtube")){ await renderYoutubePage(); return; }
+  if (r.startsWith("/counting")){ await renderCountingPage(); return; }
+  if (r.startsWith("/ticket")){ await renderTicketPage(); return; }
   if (r.startsWith("/site")){ await renderSiteFeatures(); return; }
   if (r.startsWith("/settings")){ await renderSettings(); return; }
   await renderDashboard();

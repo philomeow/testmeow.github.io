@@ -99,6 +99,9 @@
     .box button.ghost {
       background: transparent; border: 1px solid var(--line); color: var(--text);
     }
+    .feat a.feat-link { color: inherit; text-decoration: none; display: block; height: 100%; }
+    .feat a.feat-link:hover { text-decoration: none; }
+    .feat img { width: 100%; height: 140px; object-fit: cover; display: block; border-radius: 12px 12px 0 0; background: #0d121c; }
     .feat-grid {
       display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
       gap: 16px;
@@ -163,84 +166,127 @@
     </section>
     <p class="note hidden" id="stats-note" style="display:none" aria-hidden="true"></p>
 
-        <h2>功能一覽</h2>
+            <h2>功能一覽</h2>
     <div class="feat-grid">
       <article class="feat">
-        <img src="/features/imagine.jpg" alt="音樂播放" loading="lazy" />
-        <div class="body">
-          <h3>音樂播放</h3>
-          <p>點歌、播放清單、音量與 24 小時掛機。播放面板顯示歌名、時長、作者、音源與點播者。</p>
-        </div>
+        <a class="feat-link" href="https://panel.testmeow.cc.cd/app.html#/music">
+          <img src="/features/music.jpg" alt="音樂播放" loading="lazy" />
+          <div class="body">
+            <h3>音樂播放</h3>
+            <p>點歌、播放清單、音量與 24 小時掛機。播放面板顯示歌名、時長、作者、音源與點播者。</p>
+            <p class="muted" style="margin-top:8px;font-size:.8rem">在控制面板設定 →</p>
+          </div>
+        </a>
       </article>
       <article class="feat">
-        <img src="/features/ticket.jpg" alt="安全面板" loading="lazy" />
-        <div class="body">
-          <h3>安全面板／防炸群</h3>
-          <p>一鍵開關防炸偵測、鎖群、刷頻、連結／圖片限制等；門檻可在控制面板細調。</p>
-        </div>
+        <a class="feat-link" href="https://panel.testmeow.cc.cd/app.html#/thresholds">
+          <img src="/features/security.jpg" alt="安全面板／防炸群" loading="lazy" />
+          <div class="body">
+            <h3>安全面板／防炸群</h3>
+            <p>一鍵開關防炸偵測、鎖群、刷頻、連結／圖片限制等；門檻可在控制面板細調。</p>
+            <p class="muted" style="margin-top:8px;font-size:.8rem">在控制面板設定 →</p>
+          </div>
+        </a>
       </article>
       <article class="feat">
-        <img src="/features/roles.jpg" alt="身分驗證" loading="lazy" />
-        <div class="body">
-          <h3>身分驗證</h3>
-          <p>按鈕或算式驗證領取身分組，可設定驗證後自動移除未驗證身分，減少機器人進服。</p>
-        </div>
+        <a class="feat-link" href="https://panel.testmeow.cc.cd/app.html#/verify">
+          <img src="/features/verify.jpg" alt="身分驗證" loading="lazy" />
+          <div class="body">
+            <h3>身分驗證</h3>
+            <p>按鈕或算式驗證領取身分組，可設定驗證後自動移除未驗證身分。</p>
+            <p class="muted" style="margin-top:8px;font-size:.8rem">在控制面板設定 →</p>
+          </div>
+        </a>
       </article>
       <article class="feat">
-        <img src="/features/welcome.jpg" alt="伺服器日誌" loading="lazy" />
-        <div class="body">
-          <h3>伺服器日誌</h3>
-          <p>訊息刪除／編輯、成員進出與封鎖、頻道與身分組異動等，集中送到指定日誌頻道。</p>
-        </div>
+        <a class="feat-link" href="https://panel.testmeow.cc.cd/app.html#/diary">
+          <img src="/features/diary.jpg" alt="伺服器日誌" loading="lazy" />
+          <div class="body">
+            <h3>伺服器日誌</h3>
+            <p>訊息刪除／編輯、成員進出與封鎖、頻道與身分組異動等，集中送到指定日誌頻道。</p>
+            <p class="muted" style="margin-top:8px;font-size:.8rem">在控制面板設定 →</p>
+          </div>
+        </a>
       </article>
       <article class="feat">
-        <img src="/features/yt-live.jpg" alt="狀態統計頻道" loading="lazy" />
-        <div class="body">
-          <h3>狀態統計頻道</h3>
-          <p>自動建立語音計數頻道：總人數、成員、機器人、上線人數，定期更新。</p>
-        </div>
+        <a class="feat-link" href="https://panel.testmeow.cc.cd/app.html#/counting">
+          <img src="/features/stats-channels.jpg" alt="狀態統計頻道" loading="lazy" />
+          <div class="body">
+            <h3>狀態統計頻道</h3>
+            <p>自動建立語音計數頻道：總人數、成員、機器人、上線人數，定期更新。</p>
+            <p class="muted" style="margin-top:8px;font-size:.8rem">在控制面板設定 →</p>
+          </div>
+        </a>
       </article>
       <article class="feat">
-        <div class="body" style="padding-top:18px">
-          <h3>伺服器備份</h3>
-          <p>備份頻道與身分組結構，匯出 JSON；需要時可依序還原，降低炸群後重建成本。</p>
-        </div>
+        <a class="feat-link" href="https://panel.testmeow.cc.cd/app.html#/backup">
+          <img src="/features/backup.jpg" alt="伺服器備份" loading="lazy" />
+          <div class="body">
+            <h3>伺服器備份</h3>
+            <p>備份頻道與身分組結構，匯出 JSON；需要時可依序還原。</p>
+            <p class="muted" style="margin-top:8px;font-size:.8rem">在控制面板設定 →</p>
+          </div>
+        </a>
       </article>
       <article class="feat">
-        <div class="body" style="padding-top:18px">
-          <h3>Minecraft 查詢</h3>
-          <p>查 Java／基岩伺服器狀態、延遲與人數；也可查玩家皮膚與帳號資訊。</p>
-        </div>
+        <a class="feat-link" href="https://panel.testmeow.cc.cd/app.html#/minecraft">
+          <img src="/features/minecraft.jpg" alt="Minecraft 查詢" loading="lazy" />
+          <div class="body">
+            <h3>Minecraft 查詢</h3>
+            <p>查 Java／基岩伺服器狀態、延遲與人數；也可查玩家皮膚與帳號資訊。</p>
+            <p class="muted" style="margin-top:8px;font-size:.8rem">在控制面板設定 →</p>
+          </div>
+        </a>
       </article>
       <article class="feat">
-        <div class="body" style="padding-top:18px">
-          <h3>客服工單</h3>
-          <p>選單或按鈕開單、認領／關閉／刪除，並可匯出對話紀錄。</p>
-        </div>
+        <a class="feat-link" href="https://panel.testmeow.cc.cd/app.html#/ticket">
+          <img src="/features/ticket.jpg" alt="客服工單" loading="lazy" />
+          <div class="body">
+            <h3>客服工單</h3>
+            <p>選單或按鈕開單、認領／關閉／刪除，並可匯出對話紀錄。</p>
+            <p class="muted" style="margin-top:8px;font-size:.8rem">在控制面板設定 →</p>
+          </div>
+        </a>
       </article>
       <article class="feat">
-        <div class="body" style="padding-top:18px">
-          <h3>YouTube 通知</h3>
-          <p>訂閱頻道後，開播或上新片自動推播到指定文字頻道。</p>
-        </div>
+        <a class="feat-link" href="https://panel.testmeow.cc.cd/app.html#/youtube">
+          <img src="/features/yt-live.jpg" alt="YouTube 通知" loading="lazy" />
+          <div class="body">
+            <h3>YouTube 通知</h3>
+            <p>訂閱頻道後，開播或上新片自動推播到指定文字頻道。</p>
+            <p class="muted" style="margin-top:8px;font-size:.8rem">在控制面板設定 →</p>
+          </div>
+        </a>
       </article>
       <article class="feat">
-        <div class="body" style="padding-top:18px">
-          <h3>AI 聊天與生圖</h3>
-          <p>@提及問答、指定頻道免 @ 聊天，以及描述生成圖片。</p>
-        </div>
+        <a class="feat-link" href="https://panel.testmeow.cc.cd/app.html#/ai">
+          <img src="/features/imagine.jpg" alt="AI 聊天與生圖" loading="lazy" />
+          <div class="body">
+            <h3>AI 聊天與生圖</h3>
+            <p>@提及問答、指定頻道免 @ 聊天，以及描述生成圖片。</p>
+            <p class="muted" style="margin-top:8px;font-size:.8rem">在控制面板設定 →</p>
+          </div>
+        </a>
       </article>
       <article class="feat">
-        <div class="body" style="padding-top:18px">
-          <h3>歡迎／身分組</h3>
-          <p>自訂歡迎與離開訊息；下拉選單一次領取或移除身分組。</p>
-        </div>
+        <a class="feat-link" href="https://panel.testmeow.cc.cd/app.html#/welcome">
+          <img src="/features/welcome.jpg" alt="歡迎／身分組" loading="lazy" />
+          <div class="body">
+            <h3>歡迎／身分組</h3>
+            <p>自訂歡迎與離開訊息；下拉選單一次領取或移除身分組。</p>
+            <p class="muted" style="margin-top:8px;font-size:.8rem">在控制面板設定 →</p>
+          </div>
+        </a>
       </article>
       <article class="feat">
-        <div class="body" style="padding-top:18px">
-          <h3>抽獎與關鍵字</h3>
-          <p>限時抽獎、必備身分組；關鍵字觸發自動回覆。</p>
-        </div>
+        <a class="feat-link" href="https://panel.testmeow.cc.cd/app.html#/keywords">
+          <img src="/features/roles.jpg" alt="抽獎與關鍵字" loading="lazy" />
+          <div class="body">
+            <h3>抽獎與關鍵字</h3>
+            <p>限時抽獎、必備身分組；關鍵字觸發自動回覆。</p>
+            <p class="muted" style="margin-top:8px;font-size:.8rem">在控制面板設定 →</p>
+          </div>
+        </a>
       </article>
     </div>
     <div class="tags" style="margin-top:16px">
@@ -255,19 +301,22 @@
       <span class="tag">YouTube</span>
       <span class="tag">AI</span>
     </div>
+    <p class="muted" style="margin:14px 0 8px">點任一功能卡可前往 <a href="https://panel.testmeow.cc.cd/app.html">控制面板</a> 對應設定（需 Discord 登入）。</p>
 
     <h2>常用指令</h2>
     <div class="feat-grid" style="grid-template-columns:repeat(auto-fill,minmax(220px,1fr))">
-      <article class="feat"><div class="body"><h3><code>/play</code></h3><p>點歌／播放清單</p></div></article>
-      <article class="feat"><div class="body"><h3><code>/server-security-panel</code></h3><p>安全面板</p></div></article>
-      <article class="feat"><div class="body"><h3><code>/verify-setup</code></h3><p>身分驗證</p></div></article>
-      <article class="feat"><div class="body"><h3><code>/set-diary</code></h3><p>日誌頻道</p></div></article>
-      <article class="feat"><div class="body"><h3><code>/create-count-channels</code></h3><p>狀態統計頻道</p></div></article>
-      <article class="feat"><div class="body"><h3><code>/backup</code></h3><p>伺服器備份</p></div></article>
-      <article class="feat"><div class="body"><h3><code>/minecraft-search</code></h3><p>麥塊伺服器</p></div></article>
-      <article class="feat"><div class="body"><h3><code>/ticket</code></h3><p>客服工單</p></div></article>
-      <article class="feat"><div class="body"><h3><code>/help</code></h3><p>全部指令說明</p></div></article>
+      <article class="feat"><a class="feat-link" href="https://panel.testmeow.cc.cd/app.html#/modules"><div class="body"><h3><code>/play</code></h3><p>點歌／播放清單</p></div></a></article>
+      <article class="feat"><a class="feat-link" href="https://panel.testmeow.cc.cd/app.html#/thresholds"><div class="body"><h3><code>/server-security-panel</code></h3><p>安全面板</p></div></a></article>
+      <article class="feat"><a class="feat-link" href="https://panel.testmeow.cc.cd/app.html#/modules"><div class="body"><h3><code>/verify-setup</code></h3><p>身分驗證</p></div></a></article>
+      <article class="feat"><a class="feat-link" href="https://panel.testmeow.cc.cd/app.html#/diary"><div class="body"><h3><code>/set-diary</code></h3><p>日誌頻道</p></div></a></article>
+      <article class="feat"><a class="feat-link" href="https://panel.testmeow.cc.cd/app.html#/modules"><div class="body"><h3><code>/create-count-channels</code></h3><p>狀態統計頻道</p></div></a></article>
+      <article class="feat"><a class="feat-link" href="https://panel.testmeow.cc.cd/app.html#/modules"><div class="body"><h3><code>/backup</code></h3><p>伺服器備份</p></div></a></article>
+      <article class="feat"><a class="feat-link" href="https://panel.testmeow.cc.cd/app.html#/modules"><div class="body"><h3><code>/minecraft-search</code></h3><p>麥塊伺服器</p></div></a></article>
+      <article class="feat"><a class="feat-link" href="https://panel.testmeow.cc.cd/app.html#/ai"><div class="body"><h3><code>/ai channel</code></h3><p>AI 頻道（已轉面板）</p></div></a></article>
+      <article class="feat"><a class="feat-link" href="https://panel.testmeow.cc.cd/app.html"><div class="body"><h3><code>/help</code></h3><p>全部指令說明</p></div></a></article>
     </div>
+
+
 
 
 
