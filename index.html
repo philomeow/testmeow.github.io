@@ -153,12 +153,16 @@
 
     <section class="hero">
       <h1>給伺服器的多功能 Discord 機器人</h1>
-      <p class="lead">音樂、防炸群、客服工單、歡迎訊息、身分組領取、YouTube 通知、AI 生圖——一台搞定。</p>
+      <p class="lead">音樂、防炸群、客服工單、歡迎訊息、身分組、YouTube 通知、AI 聊天與生圖、日誌、抽獎、備份與 Minecraft 工具——一台搞定。</p>
     </section>
 
     <section class="stats" id="stats">
       <div class="stat"><div class="n" id="s-guilds">—</div><div class="l">伺服器</div></div>
       <div class="stat"><div class="n" id="s-members">—</div><div class="l">總成員</div></div>
+      <div class="stat"><div class="n" id="s-humans">—</div><div class="l">真實帳號</div></div>
+      <div class="stat"><div class="n" id="s-channels">—</div><div class="l">頻道數</div></div>
+      <div class="stat"><div class="n" id="s-cmds">—</div><div class="l">指令數</div></div>
+      <div class="stat"><div class="n" id="s-voice">—</div><div class="l">語音連線</div></div>
       <div class="stat"><div class="n" id="s-ping">—</div><div class="l">延遲</div></div>
       <div class="stat"><div class="n" id="s-ver">—</div><div class="l">版本</div></div>
     </section>
@@ -177,28 +181,70 @@
         <img src="/features/welcome.jpg" alt="歡迎訊息" loading="lazy" />
         <div class="body">
           <h3>歡迎／離開訊息</h3>
-          <p>自訂嵌入式歡迎卡：伺服器名稱、目前人數、圖示等，新成員加入第一眼就感受到社群氣氛。</p>
+          <p>自訂歡迎與離開卡片：人數、圖示、提及等，新成員加入就能感受到社群氣氛。</p>
         </div>
       </article>
       <article class="feat">
         <img src="/features/ticket.jpg" alt="客服工單" loading="lazy" />
         <div class="body">
           <h3>客服工單系統</h3>
-          <p>選單或按鈕開單、認領／關閉／刪除、AI 輔助審核與關閉日誌，方便管理回報與協助。</p>
+          <p>選單或按鈕開單、認領／關閉／刪除、AI 輔助審核與關閉紀錄，方便處理回報。</p>
         </div>
       </article>
       <article class="feat">
         <img src="/features/roles.jpg" alt="身分組領取" loading="lazy" />
         <div class="body">
           <h3>身分組領取選單</h3>
-          <p>用下拉選單一次領取或移除身分組，面板清楚、減少刷頻與錯誤點擊。</p>
+          <p>用下拉選單一次領取或移除身分組，介面清楚、減少刷頻與誤點。</p>
         </div>
       </article>
       <article class="feat">
         <img src="/features/imagine.jpg" alt="AI 生圖" loading="lazy" />
         <div class="body">
-          <h3>AI 生圖</h3>
-          <p>輸入描述即可生成圖片，適合活動宣傳圖、梗圖或簡單視覺素材。</p>
+          <h3>AI 聊天與生圖</h3>
+          <p>@提及即可問答，也可在指定頻道免 @ 聊天；支援描述生圖，適合活動圖與梗圖。</p>
+        </div>
+      </article>
+      <article class="feat">
+        <div class="body" style="padding-top:18px">
+          <h3>音樂播放</h3>
+          <p>支援 YouTube、播放清單與多節點備援。提供播放、暫停、跳轉、音量、24 小時掛機等指令。</p>
+        </div>
+      </article>
+      <article class="feat">
+        <div class="body" style="padding-top:18px">
+          <h3>防炸群／防洗版</h3>
+          <p>頻道、身分組、Webhook、外部應用等行為門檻可調，觸發可踢／封鎖並通知服主。</p>
+        </div>
+      </article>
+      <article class="feat">
+        <div class="body" style="padding-top:18px">
+          <h3>抽獎與驗證</h3>
+          <p>建立限時抽獎、必備身分組、重新抽出；按鈕驗證可用簡單算式減少機器人進服。</p>
+        </div>
+      </article>
+      <article class="feat">
+        <div class="body" style="padding-top:18px">
+          <h3>伺服器日誌</h3>
+          <p>成員進出、封鎖、禁言、訊息刪改、頻道與身分組異動等，集中送到指定日誌頻道。</p>
+        </div>
+      </article>
+      <article class="feat">
+        <div class="body" style="padding-top:18px">
+          <h3>計數與關鍵字</h3>
+          <p>成員／上線人數語音計數頻道；關鍵字觸發自動回覆，可自訂多組內容。</p>
+        </div>
+      </article>
+      <article class="feat">
+        <div class="body" style="padding-top:18px">
+          <h3>備份與還原</h3>
+          <p>備份頻道與身分組結構，出事時依序還原，降低炸群後重建成本。</p>
+        </div>
+      </article>
+      <article class="feat">
+        <div class="body" style="padding-top:18px">
+          <h3>Minecraft 工具</h3>
+          <p>查詢 Java／基岩伺服器狀態、玩家皮膚與帳號資訊，給遊戲社群快速查資料。</p>
         </div>
       </article>
     </div>
@@ -206,8 +252,25 @@
       <span class="tag">音樂</span>
       <span class="tag">防炸群</span>
       <span class="tag">客服工單</span>
-      <span class="tag">AI</span>
+      <span class="tag">AI 聊天／生圖</span>
       <span class="tag">驗證／抽獎</span>
+      <span class="tag">日誌</span>
+      <span class="tag">YouTube 通知</span>
+      <span class="tag">關鍵字</span>
+      <span class="tag">備份</span>
+      <span class="tag">Minecraft</span>
+    </div>
+
+    <h2>常用指令</h2>
+    <div class="feat-grid" style="grid-template-columns:repeat(auto-fill,minmax(220px,1fr))">
+      <article class="feat"><div class="body"><h3><code>/play</code></h3><p>點歌或播放清單</p></div></article>
+      <article class="feat"><div class="body"><h3><code>/help</code></h3><p>指令說明與分類</p></div></article>
+      <article class="feat"><div class="body"><h3><code>/language</code></h3><p>切換伺服器語言</p></div></article>
+      <article class="feat"><div class="body"><h3><code>/server-security-panel</code></h3><p>防炸設定面板</p></div></article>
+      <article class="feat"><div class="body"><h3><code>/ticket</code></h3><p>架設客服工單</p></div></article>
+      <article class="feat"><div class="body"><h3><code>/giveaway</code></h3><p>建立抽獎</p></div></article>
+      <article class="feat"><div class="body"><h3><code>/set-diary</code></h3><p>設定日誌頻道</p></div></article>
+      <article class="feat"><div class="body"><h3><code>/minecraft-search</code></h3><p>查麥塊伺服器</p></div></article>
     </div>
 
     <h2>常見問題</h2>
@@ -238,6 +301,24 @@
     <details class="faq">
       <summary>控制面板可以做什麼？</summary>
       <p>登入後可查看你有管理權的伺服器、邀請機器人、調整該服防炸開關與門檻。僅網站管理員能變更 API 連線設定。</p>
+    </details>
+
+
+    <details class="faq">
+      <summary>音樂播不了或機器人一直退出語音？</summary>
+      <p>請確認機器人有「連接」「說話」權限，語音頻道沒有人數上限或地區限制。可再試 <code>/join</code> 或 <code>/play</code>；若仍失敗，可能是音樂節點暫時異常，稍後再試。</p>
+    </details>
+    <details class="faq">
+      <summary>如何設定 YouTube 發片通知？</summary>
+      <p>使用 <code>/setup-youtube-channel</code> 綁定 YouTube 頻道與通知用的文字頻道。機器人會定期檢查新片與開播並推播。</p>
+    </details>
+    <details class="faq">
+      <summary>支援哪些語言？</summary>
+      <p>可用 <code>/language</code> 切換繁中、簡中、英文、法文。會套用到指令回覆與說明（AI 對話內容暫不翻譯）。</p>
+    </details>
+    <details class="faq">
+      <summary>可以備份伺服器嗎？</summary>
+      <p>支援備份與還原頻道、身分組等結構。還原前請確認機器人有足夠管理權限，並了解還原會依序重建結構。</p>
     </details>
 
     <footer>
@@ -277,6 +358,14 @@
         const v = document.getElementById("s-ver");
         if (g) g.textContent = fmtNum(d.guilds);
         if (m) m.textContent = fmtNum(d.members);
+        const h = document.getElementById("s-humans");
+        const ch = document.getElementById("s-channels");
+        const cmds = document.getElementById("s-cmds");
+        const vo = document.getElementById("s-voice");
+        if (h) h.textContent = fmtNum(d.humans != null ? d.humans : d.members);
+        if (ch) ch.textContent = fmtNum(d.channels);
+        if (cmds) cmds.textContent = fmtNum(d.commands);
+        if (vo) vo.textContent = fmtNum(d.voice_clients);
         if (p) p.textContent = (d.latency_ms >= 0 ? d.latency_ms + "ms" : "—");
         if (v) v.textContent = d.version || "—";
         try {

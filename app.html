@@ -558,37 +558,95 @@ async function renderDashboard(){
   const page = document.getElementById("page");
   const sess = getSession();
   const name = (sess && sess.user && (sess.user.global_name || sess.user.username)) || "喵";
+  const admin = isAdmin(sess && sess.user);
   page.innerHTML = `
     <h1>控制台</h1>
     <div class="card">
       <div class="card-title">歡迎回來，${escapeHtml(name)}！</div>
-      <p class="muted">只能管理你有權限的伺服器；網站管理員可看全部。</p>
+      <p class="muted">只能管理你有權限的伺服器；網站管理員可看全部伺服器與官網開關。</p>
       <div class="row" style="margin-top:12px">
         <a class="btn-primary" href="#/servers">我的伺服器</a>
         <a class="btn-ghost" href="${INVITE_URL}" target="_blank" rel="noopener">邀請機器人</a>
-        <a class="btn-ghost" href="#/thresholds">防炸門檻</a>
-        <a class="btn-ghost" href="#/modules">功能開關</a>
-        <a class="btn-ghost" href="#/ai">AI</a>
-        <a class="btn-ghost" href="#/keywords">關鍵字</a>
+        <a class="btn-ghost" href="https://testmeow.cc.cd/" target="_blank" rel="noopener">官方網站</a>
       </div>
     </div>
+    <h2 style="margin:18px 0 10px">機器人狀態</h2>
     <div class="stats">
       <div class="stat"><div class="n" id="s-guilds">—</div><div class="l">伺服器</div></div>
       <div class="stat"><div class="n" id="s-members">—</div><div class="l">總成員</div></div>
+      <div class="stat"><div class="n" id="s-humans">—</div><div class="l">真實帳號</div></div>
+      <div class="stat"><div class="n" id="s-channels">—</div><div class="l">頻道</div></div>
+      <div class="stat"><div class="n" id="s-cmds">—</div><div class="l">指令</div></div>
+      <div class="stat"><div class="n" id="s-voice">—</div><div class="l">語音連線</div></div>
       <div class="stat"><div class="n" id="s-ping">—</div><div class="l">延遲</div></div>
       <div class="stat"><div class="n" id="s-uptime">—</div><div class="l">運行時間</div></div>
       <div class="stat"><div class="n" id="s-ver">—</div><div class="l">版本</div></div>
-    </div>`;
+    </div>
+    <h2 style="margin:18px 0 10px">快速設定</h2>
+    <div class="guild-list">
+      <div class="guild-card"><div class="info"><strong>防炸門檻</strong><div class="id">調整各行為次數／秒數與處置</div></div>
+        <div class="guild-actions"><a class="btn-ghost btn-sm" href="#/thresholds">開啟</a></div></div>
+      <div class="guild-card"><div class="info"><strong>功能開關</strong><div class="id">AI、歡迎、日誌、防炸總開關</div></div>
+        <div class="guild-actions"><a class="btn-ghost btn-sm" href="#/modules">開啟</a></div></div>
+      <div class="guild-card"><div class="info"><strong>AI 設定</strong><div class="id">@提及與免 @ 頻道</div></div>
+        <div class="guild-actions"><a class="btn-ghost btn-sm" href="#/ai">開啟</a></div></div>
+      <div class="guild-card"><div class="info"><strong>伺服器語言</strong><div class="id">繁中／簡中／英文／法文</div></div>
+        <div class="guild-actions"><a class="btn-ghost btn-sm" href="#/language">開啟</a></div></div>
+      <div class="guild-card"><div class="info"><strong>歡迎／離開</strong><div class="id">開關歡迎與離開訊息</div></div>
+        <div class="guild-actions"><a class="btn-ghost btn-sm" href="#/welcome">開啟</a></div></div>
+      <div class="guild-card"><div class="info"><strong>日誌頻道</strong><div class="id">成員與訊息異動通知</div></div>
+        <div class="guild-actions"><a class="btn-ghost btn-sm" href="#/diary">開啟</a></div></div>
+      <div class="guild-card"><div class="info"><strong>關鍵字回覆</strong><div class="id">查看已設定的關鍵字</div></div>
+        <div class="guild-actions"><a class="btn-ghost btn-sm" href="#/keywords">開啟</a></div></div>
+      <div class="guild-card"><div class="info"><strong>我的伺服器</strong><div class="id">列表、邀請、進入單一伺服器設定</div></div>
+        <div class="guild-actions"><a class="btn-ghost btn-sm" href="#/servers">開啟</a></div></div>
+      ${admin?`<div class="guild-card"><div class="info"><strong>官網功能</strong><div class="id">控制官網區塊顯示</div></div>
+        <div class="guild-actions"><a class="btn-ghost btn-sm" href="#/site">開啟</a></div></div>
+      <div class="guild-card"><div class="info"><strong>API 設定</strong><div class="id">API 根網址與密鑰</div></div>
+        <div class="guild-actions"><a class="btn-ghost btn-sm" href="#/settings">開啟</a></div></div>`:""}
+    </div>
+    <h2 style="margin:18px 0 10px">Discord 內常用指令</h2>
+    <div class="card">
+      <table>
+        <thead><tr><th>指令</th><th>說明</th></tr></thead>
+        <tbody>
+          <tr><td><code>/help</code></td><td>指令說明</td></tr>
+          <tr><td><code>/play</code></td><td>點歌</td></tr>
+          <tr><td><code>/server-security-panel</code></td><td>防炸面板</td></tr>
+          <tr><td><code>/ticket</code></td><td>客服工單</td></tr>
+          <tr><td><code>/giveaway</code></td><td>抽獎</td></tr>
+          <tr><td><code>/set-diary</code></td><td>日誌頻道</td></tr>
+          <tr><td><code>/keywords-replies</code></td><td>關鍵字回覆</td></tr>
+          <tr><td><code>/setup-youtube-channel</code></td><td>YouTube 通知</td></tr>
+          <tr><td><code>/minecraft-search</code></td><td>麥塊伺服器查詢</td></tr>
+          <tr><td><code>/language</code></td><td>語言</td></tr>
+        </tbody>
+      </table>
+      <p class="muted" style="margin-top:10px">更多設定請在 Discord 內使用對應指令；面板負責開關與門檻調整。</p>
+    </div>
+    <div id="dash-extra"></div>`;
   try {
     const d = await apiGet("/api/public");
     const set = (id,v)=>{ const el=document.getElementById(id); if(el) el.textContent=v; };
-    set("s-guilds", d.guilds!=null ? Number(d.guilds).toLocaleString("zh-TW") : "—");
-    set("s-members", d.members!=null ? Number(d.members).toLocaleString("zh-TW") : "—");
+    const num = (x) => x!=null ? Number(x).toLocaleString("zh-TW") : "—";
+    set("s-guilds", num(d.guilds));
+    set("s-members", num(d.members));
+    set("s-humans", num(d.humans != null ? d.humans : d.members));
+    set("s-channels", num(d.channels));
+    set("s-cmds", num(d.commands));
+    set("s-voice", num(d.voice_clients));
     set("s-ping", d.latency_ms>=0 ? d.latency_ms+" ms" : "—");
     set("s-uptime", d.uptime_sec!=null ? fmtUptime(d.uptime_sec) : "—");
     set("s-ver", d.version || "—");
+    const extra = document.getElementById("dash-extra");
+    if (extra) {
+      const f = d.features || {};
+      extra.innerHTML = `<div class="card"><div class="card-title">官網顯示狀態</div>
+        <p class="muted">數據 ${f.show_stats===false?"關":"開"} · 功能介紹 ${f.show_features===false?"關":"開"} · FAQ ${f.show_faq===false?"關":"開"} · 邀請 ${f.show_invite===false?"關":"開"} · 面板連結 ${f.show_panel_link===false?"關":"開"}
+        ${admin?' · <a href="#/site">調整</a>':""}</p></div>`;
+    }
   } catch(e){
-    page.insertAdjacentHTML("beforeend", `<div class="card"><p class="note err">無法讀取狀態：${escapeHtml(e.message)}</p><p class="muted">API：${escapeHtml(apiBase())} 。管理員請到「API 設定」檢查位址與 CORS。</p></div>`);
+    page.insertAdjacentHTML("beforeend", `<div class="card"><p class="note err">無法讀取狀態：${escapeHtml(e.message)}</p><p class="muted">API：${escapeHtml(apiBase())}</p></div>`);
   }
 }
 
