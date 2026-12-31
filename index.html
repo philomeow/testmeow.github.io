@@ -153,125 +153,123 @@
 
     <section class="hero">
       <h1>給伺服器的多功能 Discord 機器人</h1>
-      <p class="lead">音樂、防炸群、客服工單、歡迎訊息、身分組、YouTube 通知、AI 聊天與生圖、日誌、抽獎、備份與 Minecraft 工具——一台搞定。</p>
+      <p class="lead">音樂、安全面板、身分驗證、日誌、狀態統計、備份、Minecraft、工單與 AI——一台搞定。</p>
     </section>
 
     <section class="stats" id="stats">
       <div class="stat"><div class="n" id="s-guilds">—</div><div class="l">伺服器</div></div>
       <div class="stat"><div class="n" id="s-members">—</div><div class="l">總成員</div></div>
-      <div class="stat"><div class="n" id="s-humans">—</div><div class="l">真實帳號</div></div>
-      <div class="stat"><div class="n" id="s-channels">—</div><div class="l">頻道數</div></div>
-      <div class="stat"><div class="n" id="s-cmds">—</div><div class="l">指令數</div></div>
-      <div class="stat"><div class="n" id="s-voice">—</div><div class="l">語音連線</div></div>
-      <div class="stat"><div class="n" id="s-ping">—</div><div class="l">延遲</div></div>
       <div class="stat"><div class="n" id="s-ver">—</div><div class="l">版本</div></div>
     </section>
     <p class="note hidden" id="stats-note" style="display:none" aria-hidden="true"></p>
 
-    <h2>功能一覽</h2>
+        <h2>功能一覽</h2>
     <div class="feat-grid">
       <article class="feat">
-        <img src="/features/yt-live.jpg" alt="YouTube 開播通知" loading="lazy" />
+        <img src="/features/imagine.jpg" alt="音樂播放" loading="lazy" />
         <div class="body">
-          <h3>YouTube 開播／發片通知</h3>
-          <p>訂閱頻道後，開播或上架新片會自動推播到指定文字頻道，附上影片連結與預覽。</p>
-        </div>
-      </article>
-      <article class="feat">
-        <img src="/features/welcome.jpg" alt="歡迎訊息" loading="lazy" />
-        <div class="body">
-          <h3>歡迎／離開訊息</h3>
-          <p>自訂歡迎與離開卡片：人數、圖示、提及等，新成員加入就能感受到社群氣氛。</p>
-        </div>
-      </article>
-      <article class="feat">
-        <img src="/features/ticket.jpg" alt="客服工單" loading="lazy" />
-        <div class="body">
-          <h3>客服工單系統</h3>
-          <p>選單或按鈕開單、認領／關閉／刪除、AI 輔助審核與關閉紀錄，方便處理回報。</p>
-        </div>
-      </article>
-      <article class="feat">
-        <img src="/features/roles.jpg" alt="身分組領取" loading="lazy" />
-        <div class="body">
-          <h3>身分組領取選單</h3>
-          <p>用下拉選單一次領取或移除身分組，介面清楚、減少刷頻與誤點。</p>
-        </div>
-      </article>
-      <article class="feat">
-        <img src="/features/imagine.jpg" alt="AI 生圖" loading="lazy" />
-        <div class="body">
-          <h3>AI 聊天與生圖</h3>
-          <p>@提及即可問答，也可在指定頻道免 @ 聊天；支援描述生圖，適合活動圖與梗圖。</p>
-        </div>
-      </article>
-      <article class="feat">
-        <div class="body" style="padding-top:18px">
           <h3>音樂播放</h3>
-          <p>支援 YouTube、播放清單與多節點備援。提供播放、暫停、跳轉、音量、24 小時掛機等指令。</p>
+          <p>點歌、播放清單、音量與 24 小時掛機。播放面板顯示歌名、時長、作者、音源與點播者。</p>
         </div>
       </article>
       <article class="feat">
-        <div class="body" style="padding-top:18px">
-          <h3>防炸群／防洗版</h3>
-          <p>頻道、身分組、Webhook、外部應用等行為門檻可調，觸發可踢／封鎖並通知服主。</p>
+        <img src="/features/ticket.jpg" alt="安全面板" loading="lazy" />
+        <div class="body">
+          <h3>安全面板／防炸群</h3>
+          <p>一鍵開關防炸偵測、鎖群、刷頻、連結／圖片限制等；門檻可在控制面板細調。</p>
         </div>
       </article>
       <article class="feat">
-        <div class="body" style="padding-top:18px">
-          <h3>抽獎與驗證</h3>
-          <p>建立限時抽獎、必備身分組、重新抽出；按鈕驗證可用簡單算式減少機器人進服。</p>
+        <img src="/features/roles.jpg" alt="身分驗證" loading="lazy" />
+        <div class="body">
+          <h3>身分驗證</h3>
+          <p>按鈕或算式驗證領取身分組，可設定驗證後自動移除未驗證身分，減少機器人進服。</p>
         </div>
       </article>
       <article class="feat">
-        <div class="body" style="padding-top:18px">
+        <img src="/features/welcome.jpg" alt="伺服器日誌" loading="lazy" />
+        <div class="body">
           <h3>伺服器日誌</h3>
-          <p>成員進出、封鎖、禁言、訊息刪改、頻道與身分組異動等，集中送到指定日誌頻道。</p>
+          <p>訊息刪除／編輯、成員進出與封鎖、頻道與身分組異動等，集中送到指定日誌頻道。</p>
+        </div>
+      </article>
+      <article class="feat">
+        <img src="/features/yt-live.jpg" alt="狀態統計頻道" loading="lazy" />
+        <div class="body">
+          <h3>狀態統計頻道</h3>
+          <p>自動建立語音計數頻道：總人數、成員、機器人、上線人數，定期更新。</p>
         </div>
       </article>
       <article class="feat">
         <div class="body" style="padding-top:18px">
-          <h3>計數與關鍵字</h3>
-          <p>成員／上線人數語音計數頻道；關鍵字觸發自動回覆，可自訂多組內容。</p>
+          <h3>伺服器備份</h3>
+          <p>備份頻道與身分組結構，匯出 JSON；需要時可依序還原，降低炸群後重建成本。</p>
         </div>
       </article>
       <article class="feat">
         <div class="body" style="padding-top:18px">
-          <h3>備份與還原</h3>
-          <p>備份頻道與身分組結構，出事時依序還原，降低炸群後重建成本。</p>
+          <h3>Minecraft 查詢</h3>
+          <p>查 Java／基岩伺服器狀態、延遲與人數；也可查玩家皮膚與帳號資訊。</p>
         </div>
       </article>
       <article class="feat">
         <div class="body" style="padding-top:18px">
-          <h3>Minecraft 工具</h3>
-          <p>查詢 Java／基岩伺服器狀態、玩家皮膚與帳號資訊，給遊戲社群快速查資料。</p>
+          <h3>客服工單</h3>
+          <p>選單或按鈕開單、認領／關閉／刪除，並可匯出對話紀錄。</p>
+        </div>
+      </article>
+      <article class="feat">
+        <div class="body" style="padding-top:18px">
+          <h3>YouTube 通知</h3>
+          <p>訂閱頻道後，開播或上新片自動推播到指定文字頻道。</p>
+        </div>
+      </article>
+      <article class="feat">
+        <div class="body" style="padding-top:18px">
+          <h3>AI 聊天與生圖</h3>
+          <p>@提及問答、指定頻道免 @ 聊天，以及描述生成圖片。</p>
+        </div>
+      </article>
+      <article class="feat">
+        <div class="body" style="padding-top:18px">
+          <h3>歡迎／身分組</h3>
+          <p>自訂歡迎與離開訊息；下拉選單一次領取或移除身分組。</p>
+        </div>
+      </article>
+      <article class="feat">
+        <div class="body" style="padding-top:18px">
+          <h3>抽獎與關鍵字</h3>
+          <p>限時抽獎、必備身分組；關鍵字觸發自動回覆。</p>
         </div>
       </article>
     </div>
     <div class="tags" style="margin-top:16px">
       <span class="tag">音樂</span>
-      <span class="tag">防炸群</span>
-      <span class="tag">客服工單</span>
-      <span class="tag">AI 聊天／生圖</span>
-      <span class="tag">驗證／抽獎</span>
+      <span class="tag">安全面板</span>
+      <span class="tag">身分驗證</span>
       <span class="tag">日誌</span>
-      <span class="tag">YouTube 通知</span>
-      <span class="tag">關鍵字</span>
+      <span class="tag">狀態統計</span>
       <span class="tag">備份</span>
       <span class="tag">Minecraft</span>
+      <span class="tag">工單</span>
+      <span class="tag">YouTube</span>
+      <span class="tag">AI</span>
     </div>
 
     <h2>常用指令</h2>
     <div class="feat-grid" style="grid-template-columns:repeat(auto-fill,minmax(220px,1fr))">
-      <article class="feat"><div class="body"><h3><code>/play</code></h3><p>點歌或播放清單</p></div></article>
-      <article class="feat"><div class="body"><h3><code>/help</code></h3><p>指令說明與分類</p></div></article>
-      <article class="feat"><div class="body"><h3><code>/language</code></h3><p>切換伺服器語言</p></div></article>
-      <article class="feat"><div class="body"><h3><code>/server-security-panel</code></h3><p>防炸設定面板</p></div></article>
-      <article class="feat"><div class="body"><h3><code>/ticket</code></h3><p>架設客服工單</p></div></article>
-      <article class="feat"><div class="body"><h3><code>/giveaway</code></h3><p>建立抽獎</p></div></article>
-      <article class="feat"><div class="body"><h3><code>/set-diary</code></h3><p>設定日誌頻道</p></div></article>
-      <article class="feat"><div class="body"><h3><code>/minecraft-search</code></h3><p>查麥塊伺服器</p></div></article>
+      <article class="feat"><div class="body"><h3><code>/play</code></h3><p>點歌／播放清單</p></div></article>
+      <article class="feat"><div class="body"><h3><code>/server-security-panel</code></h3><p>安全面板</p></div></article>
+      <article class="feat"><div class="body"><h3><code>/verify-setup</code></h3><p>身分驗證</p></div></article>
+      <article class="feat"><div class="body"><h3><code>/set-diary</code></h3><p>日誌頻道</p></div></article>
+      <article class="feat"><div class="body"><h3><code>/create-count-channels</code></h3><p>狀態統計頻道</p></div></article>
+      <article class="feat"><div class="body"><h3><code>/backup</code></h3><p>伺服器備份</p></div></article>
+      <article class="feat"><div class="body"><h3><code>/minecraft-search</code></h3><p>麥塊伺服器</p></div></article>
+      <article class="feat"><div class="body"><h3><code>/ticket</code></h3><p>客服工單</p></div></article>
+      <article class="feat"><div class="body"><h3><code>/help</code></h3><p>全部指令說明</p></div></article>
     </div>
+
+
 
     <h2>常見問題</h2>
     <details class="faq">
@@ -358,15 +356,6 @@
         const v = document.getElementById("s-ver");
         if (g) g.textContent = fmtNum(d.guilds);
         if (m) m.textContent = fmtNum(d.members);
-        const h = document.getElementById("s-humans");
-        const ch = document.getElementById("s-channels");
-        const cmds = document.getElementById("s-cmds");
-        const vo = document.getElementById("s-voice");
-        if (h) h.textContent = fmtNum(d.humans != null ? d.humans : d.members);
-        if (ch) ch.textContent = fmtNum(d.channels);
-        if (cmds) cmds.textContent = fmtNum(d.commands);
-        if (vo) vo.textContent = fmtNum(d.voice_clients);
-        if (p) p.textContent = (d.latency_ms >= 0 ? d.latency_ms + "ms" : "—");
         if (v) v.textContent = d.version || "—";
         try {
           const f = d.features || {};
