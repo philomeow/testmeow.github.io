@@ -5,12 +5,10 @@
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>測試喵 · 系統狀態</title>
   <meta name="description" content="測試喵機器人即時狀態、延遲、伺服器數與運行時間" />
-  <link rel="icon" href="https://cdn.discordapp.com/avatars/1563364844932038708/a_placeholder.png" />
   <style>
     :root {
       --bg: #0b0f14;
       --card: #121821;
-      --card2: #18212d;
       --text: #e8eef7;
       --muted: #93a1b5;
       --ok: #3dd68c;
@@ -34,8 +32,9 @@
     header { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 22px; }
     .brand { display: flex; align-items: center; gap: 12px; }
     .brand img {
-      width: 44px; height: 44px; border-radius: 12px;
-      background: var(--card2); object-fit: cover;
+      width: 48px; height: 48px; border-radius: 14px;
+      background: #18212d; object-fit: cover;
+      border: 1px solid var(--line);
     }
     h1 { font-size: 1.25rem; margin: 0; letter-spacing: .2px; }
     .sub { color: var(--muted); font-size: .9rem; margin-top: 2px; }
@@ -114,7 +113,7 @@
   <div class="wrap">
     <header>
       <div class="brand">
-        <img id="botIcon" alt="測試喵" src="https://cdn.discordapp.com/embed/avatars/0.png" />
+        <img id="botIcon" alt="測試喵" width="48" height="48" src="https://cdn.discordapp.com/embed/avatars/0.png" />
         <div>
           <h1>測試喵 · 系統狀態</h1>
           <div class="sub">即時運行資訊</div>
@@ -139,7 +138,7 @@
       <div class="card">
         <div class="label">延遲</div>
         <div class="value" id="latency">—</div>
-        <div class="hint">API / Gateway</div>
+        <div class="hint">Gateway</div>
       </div>
       <div class="card">
         <div class="label">伺服器</div>
@@ -164,7 +163,6 @@
       <div class="row"><span class="k">運行時間</span><span class="v" id="uptime">—</span></div>
       <div class="row"><span class="k">機器人</span><span class="v" id="botName">—</span></div>
       <div class="row"><span class="k">機器人 ID</span><span class="v" id="botId">—</span></div>
-      <div class="row"><span class="k">API</span><span class="v" id="apiRoot">https://testmeow.lunafy.dev</span></div>
     </div>
 
     <footer>
@@ -202,7 +200,7 @@
         const res = await fetch(API_ROOT + "/api/public", { cache: "no-store" });
         if (!res.ok) throw new Error("HTTP " + res.status);
         const data = await res.json();
-        if (!data || data.ok === false) throw new Error((data && data.error) || "API 回傳異常");
+        if (!data || data.ok === false) throw new Error((data && data.error) || "狀態異常");
 
         const latency = data.latency_ms;
         const online = latency != null && latency >= 0;
@@ -220,11 +218,13 @@
         document.getElementById("botName").textContent = data.bot || "—";
         document.getElementById("botId").textContent = data.bot_id != null ? String(data.bot_id) : "—";
 
-        // 頭像改由官網固定資源或預設；API 無 avatar hash 時不強行拼 CDN
+        const icon = document.getElementById("botIcon");
+        if (data.avatar_url) {
+          icon.src = data.avatar_url;
+        }
 
-        const now = new Date();
         document.getElementById("lastCheck").textContent =
-          "最後更新：" + now.toLocaleString("zh-TW", { hour12: false });
+          "最後更新：" + new Date().toLocaleString("zh-TW", { hour12: false });
       } catch (e) {
         setDot("bad");
         document.getElementById("statusText").textContent = "無法連線";
