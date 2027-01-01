@@ -126,7 +126,6 @@ tr.clickable{cursor:pointer}tr.clickable:hover{background:rgba(255,255,255,.03)}
       <a href="#/welcome" data-route="/welcome">歡迎／離開</a>
       <a href="#/diary" data-route="/diary">日誌</a>
       <a href="#/language" data-route="/language">語言</a>
-      <a href="#/keywords" data-route="/keywords">關鍵字</a>
       <div class="sec" id="sec-admin" class="hidden">管理員</div>
       <a href="#/settings" data-route="/settings" id="nav-settings" class="hidden">API 設定</a>
       <a href="#/site" data-route="/site" id="nav-site" class="hidden">官網顯示</a>
@@ -297,19 +296,70 @@ const PANEL_I18N = {
   zh_tw: {
     nav_dash: "控制台", nav_servers: "選擇伺服器", nav_guild: "功能總覽",
     nav_th: "防炸門檻", nav_mod: "功能開關", nav_ai: "AI", nav_welcome: "歡迎／離開",
-    nav_diary: "日誌", nav_lang: "語言", nav_kw: "關鍵字",
+    nav_diary: "日誌", nav_lang: "語言",
     nav_api: "API 設定", nav_site: "官網顯示", nav_wh: "網站通知 Webhook", logout: "登出",
+    sec_overview: "總覽", sec_guild: "此伺服器設定", sec_admin: "管理員",
+    title_dash: "控制台", title_servers: "選擇伺服器", title_guild: "伺服器設定",
+    title_modules: "功能開關", title_ai: "AI 設定", title_welcome: "歡迎／離開",
+    title_diary: "日誌頻道", title_lang: "語言", title_th: "防炸門檻",
+    title_api: "API 設定", title_site: "官網顯示", title_wh: "網站通知 Webhook",
+    servers_hint: "只顯示你可管理、且機器人已加入的伺服器。",
+    guild_hint: "點下方卡片進入可實際調整的設定。",
+    loading: "載入中…", save: "儲存", saved: "已儲存", failed: "失敗",
+    back: "← 返回", pick_server: "請先選擇伺服器",
+    hi: "嗨，", dash_sub: "先選一個你有管理權、且已邀請測試喵的伺服器，再調整防炸、AI、歡迎等設定。", pick_server_btn: "選擇伺服器", invite_bot: "邀請機器人",
+    tile_th: "防炸門檻", tile_th_d: "各行為次數、秒數與處置",
+    tile_mod: "功能開關", tile_mod_d: "防炸、AI、歡迎、日誌總開關",
+    tile_welcome: "歡迎／離開", tile_welcome_d: "開關歡迎與離開訊息",
+    tile_diary: "日誌頻道", tile_diary_d: "啟用與頻道 ID",
+    tile_lang: "語言", tile_lang_d: "伺服器回覆語言",
+    tile_ai: "AI 設定", tile_ai_d: "@提及與免 @ 頻道",
+    sec_security: "安全", sec_msg: "訊息與社群", sec_ai: "AI",
+    stat_guilds: "伺服器", stat_members: "使用者", stat_version: "版本",
+    stat_latency: "延遲", stat_uptime: "運行時間",
+    lang_label: "語言 / Language",
   },
   en: {
     nav_dash: "Dashboard", nav_servers: "Servers", nav_guild: "Overview",
     nav_th: "Anti-raid", nav_mod: "Modules", nav_ai: "AI", nav_welcome: "Welcome",
-    nav_diary: "Logs", nav_lang: "Language", nav_kw: "Keywords",
+    nav_diary: "Logs", nav_lang: "Language",
     nav_api: "API settings", nav_site: "Site display", nav_wh: "Site webhook", logout: "Log out",
+    sec_overview: "Overview", sec_guild: "This server", sec_admin: "Admin",
+    title_dash: "Dashboard", title_servers: "Select a server", title_guild: "Server settings",
+    title_modules: "Modules", title_ai: "AI settings", title_welcome: "Welcome / Leave",
+    title_diary: "Log channel", title_lang: "Language", title_th: "Anti-raid thresholds",
+    title_api: "API settings", title_site: "Site display", title_wh: "Site notify webhook",
+    servers_hint: "Only servers you can manage and where the bot is present.",
+    guild_hint: "Open a card below to edit settings.",
+    loading: "Loading…", save: "Save", saved: "Saved", failed: "Failed",
+    back: "← Back", pick_server: "Select a server first",
+    hi: "Hi, ", dash_sub: "Pick a server you can manage where TestMeow is invited, then edit anti-raid, AI, welcome, and more.", pick_server_btn: "Select server", invite_bot: "Invite bot",
+    tile_th: "Anti-raid", tile_th_d: "Counts, windows, actions",
+    tile_mod: "Modules", tile_mod_d: "Anti-raid, AI, welcome, logs",
+    tile_welcome: "Welcome / Leave", tile_welcome_d: "Toggle welcome & leave messages",
+    tile_diary: "Log channel", tile_diary_d: "Enable and channel ID",
+    tile_lang: "Language", tile_lang_d: "Bot reply language for this server",
+    tile_ai: "AI settings", tile_ai_d: "Mention AI & free channels",
+    sec_security: "Security", sec_msg: "Community", sec_ai: "AI",
+    stat_guilds: "Servers", stat_members: "Users", stat_version: "Version",
+    stat_latency: "Latency", stat_uptime: "Uptime",
+    lang_label: "Language",
   }
 };
+
+function getPanelLang(){
+  const v = localStorage.getItem("TESTMEOW_SITE_LANG") || "zh_tw";
+  return v === "en" ? "en" : "zh_tw";
+}
+function P(key){
+  const d = PANEL_I18N[getPanelLang()] || PANEL_I18N.zh_tw;
+  return (d && d[key]) || (PANEL_I18N.zh_tw[key]) || key;
+}
+
 function applyPanelLang(lang){
   lang = lang === "en" ? "en" : "zh_tw";
   localStorage.setItem("TESTMEOW_SITE_LANG", lang);
+  document.documentElement.lang = lang === "en" ? "en" : "zh-Hant";
   const d = PANEL_I18N[lang] || PANEL_I18N.zh_tw;
   const map = [
     ['[data-route="/"]', d.nav_dash],
@@ -321,7 +371,6 @@ function applyPanelLang(lang){
     ['[data-route="/welcome"]', d.nav_welcome],
     ['[data-route="/diary"]', d.nav_diary],
     ['[data-route="/language"]', d.nav_lang],
-    ['[data-route="/keywords"]', d.nav_kw],
     ['[data-route="/settings"]', d.nav_api],
     ['[data-route="/site"]', d.nav_site],
     ['[data-route="/webhook"]', d.nav_wh],
@@ -330,18 +379,32 @@ function applyPanelLang(lang){
     const el = document.querySelector("#side-nav a"+sel);
     if (el) el.textContent = text;
   });
+  const secs = document.querySelectorAll("#side-nav .sec");
+  if (secs[0]) secs[0].textContent = d.sec_overview;
+  if (secs[1]) secs[1].textContent = d.sec_guild;
+  const secAdmin = document.getElementById("sec-admin");
+  if (secAdmin) secAdmin.textContent = d.sec_admin;
   const lo = document.getElementById("btn-logout");
   if (lo) lo.textContent = d.logout;
   const pl = document.getElementById("panel-lang");
   if (pl) pl.value = lang;
+  const lbl = document.querySelector('label[for="panel-lang"]');
+  if (lbl) lbl.textContent = d.lang_label;
+  try {
+    if (typeof route === "function" && !window.__panelLangRouting) {
+      window.__panelLangRouting = true;
+      Promise.resolve().then(()=>{ try { route(); } finally { window.__panelLangRouting = false; } });
+    }
+  } catch (e) { window.__panelLangRouting = false; }
 }
+
 
 async function renderWebhook(){
   const sess = getSession();
   if (!isAdmin(sess && sess.user)){ location.hash="#/"; return; }
   const page = document.getElementById("page");
   page.innerHTML = `
-    <h1>網站通知 Webhook</h1>
+    <h1>${P("title_wh")}</h1>
     <div class="card">
       <p class="muted">設定 Discord Webhook 後，控制面板登入等事件會推送到該頻道。網址只存在機器人端，不會寫進公開網站檔案。</p>
       <div class="field"><label>Webhook URL</label>
@@ -406,13 +469,13 @@ async function renderDashboard(){
   const sess = getSession();
   const name = (sess && sess.user && (sess.user.global_name || sess.user.username)) || "喵";
   page.innerHTML = `
-    <h1>控制台</h1>
+    <h1>${P("title_dash")}</h1>
     <div class="card">
-      <div class="card-title">嗨，${escapeHtml(name)}</div>
-      <p class="muted">先選一個你有管理權、且已邀請測試喵的伺服器，再調整防炸、AI、歡迎等設定。</p>
+      <div class="card-title">${P("hi")}${escapeHtml(escapeHtml(name))}</div>
+      <p class="muted">${P("dash_sub")}</p>
       <div class="row" style="margin-top:12px">
-        <a class="btn-primary" href="#/servers">選擇伺服器</a>
-        <a class="btn-ghost" href="${INVITE_URL}" target="_blank" rel="noopener">邀請機器人</a>
+        <a class="btn-primary" href="#/servers">${P("pick_server_btn")}</a>
+        <a class="btn-ghost" href="${INVITE_URL}" target="_blank" rel="noopener">${P("invite_bot")}</a>
       </div>
     </div>
     <div class="stats">
@@ -425,8 +488,8 @@ async function renderDashboard(){
       <div class="card-title">面板能設定的項目</div>
       <p class="muted">只有下列功能可在網頁直接改；音樂、工單、備份等請在 Discord 用指令。</p>
       <div style="margin-top:10px">
-        <span class="chip">防炸門檻</span><span class="chip">功能開關</span><span class="chip">AI</span>
-        <span class="chip">歡迎／離開</span><span class="chip">日誌</span><span class="chip">語言</span><span class="chip">關鍵字查看</span>
+        <span class="chip">${P("tile_th")}</span><span class="chip">${P("tile_mod")}</span><span class="chip">${P("nav_ai")}</span>
+        <span class="chip">${P("tile_welcome")}</span><span class="chip">${P("nav_diary")}</span><span class="chip">${P("nav_lang")}</span>
       </div>
     </div>`;
   try {
@@ -444,8 +507,8 @@ async function renderDashboard(){
 async function renderServers(){
   const page = document.getElementById("page");
   page.innerHTML = `
-    <h1>選擇伺服器</h1>
-    <p class="muted">只顯示你可管理、且機器人已加入的伺服器。</p>
+    <h1>${P("title_servers")}</h1>
+    <p class="muted">${P("servers_hint")}</p>
     <div class="row" style="margin:12px 0">
       <a class="btn-primary" href="${INVITE_URL}" target="_blank" rel="noopener">邀請測試喵</a>
       <button type="button" class="btn-ghost" id="btn-refresh">重新整理</button>
@@ -516,21 +579,20 @@ async function renderGuildHome(){
   page.innerHTML = `
     <h1>${escapeHtml(meta.name || "伺服器設定")}</h1>
     <p class="muted">點下方卡片進入可實際儲存的設定（不是說明頁）。</p>
-    <h2>安全</h2>
+    <h2>${P("sec_security")}</h2>
     <div class="feat-grid">
-      <button type="button" class="feat-tile" data-go="#/thresholds"><h3>防炸門檻</h3><p>各行為次數、秒數與處置</p></button>
-      <button type="button" class="feat-tile" data-go="#/modules"><h3>功能開關</h3><p>防炸、AI、歡迎、日誌總開關</p></button>
+      <button type="button" class="feat-tile" data-go="#/thresholds"><h3>${P("tile_th")}</h3><p>${P("tile_th_d")}</p></button>
+      <button type="button" class="feat-tile" data-go="#/modules"><h3>${P("tile_mod")}</h3><p>${P("tile_mod_d")}</p></button>
     </div>
-    <h2>訊息與社群</h2>
+    <h2>${P("sec_msg")}</h2>
     <div class="feat-grid">
-      <button type="button" class="feat-tile" data-go="#/welcome"><h3>歡迎／離開</h3><p>開關歡迎與離開訊息</p></button>
-      <button type="button" class="feat-tile" data-go="#/diary"><h3>日誌頻道</h3><p>啟用與頻道 ID</p></button>
-      <button type="button" class="feat-tile" data-go="#/keywords"><h3>關鍵字回覆</h3><p>查看已設定關鍵字</p></button>
-      <button type="button" class="feat-tile" data-go="#/language"><h3>語言</h3><p>伺服器回覆語言</p></button>
+      <button type="button" class="feat-tile" data-go="#/welcome"><h3>${P("tile_welcome")}</h3><p>${P("tile_welcome_d")}</p></button>
+      <button type="button" class="feat-tile" data-go="#/diary"><h3>${P("tile_diary")}</h3><p>${P("tile_diary_d")}</p></button>
+      <button type="button" class="feat-tile" data-go="#/language"><h3>${P("tile_lang")}</h3><p>${P("tile_lang_d")}</p></button>
     </div>
-    <h2>AI</h2>
+    <h2>${P("sec_ai")}</h2>
     <div class="feat-grid">
-      <button type="button" class="feat-tile" data-go="#/ai"><h3>AI 設定</h3><p>@提及與免 @ 頻道</p></button>
+      <button type="button" class="feat-tile" data-go="#/ai"><h3>${P("tile_ai")}</h3><p>${P("tile_ai_d")}</p></button>
     </div>
     <div class="card" style="margin-top:16px">
       <div class="card-title">Discord 指令（不在面板操作）</div>
@@ -545,7 +607,7 @@ async function renderModules(){
   if (!needGuild()) return;
   const gid = getGuildId();
   const page = document.getElementById("page");
-  page.innerHTML = `<h1>功能開關</h1><div class="card" id="body"><p class="note">載入中…</p></div>`;
+  page.innerHTML = `<h1>${P("title_modules")}</h1><div class="card" id="body"><p class="note">${P("loading")}</p></div>`;
   try {
     const d = await apiGet("/api/guild/" + gid + "/modules");
     const m = d.modules || {};
@@ -585,7 +647,7 @@ async function renderAi(){
   if (!needGuild()) return;
   const gid = getGuildId();
   const page = document.getElementById("page");
-  page.innerHTML = `<h1>AI 設定</h1><div class="card" id="body"><p class="note">載入中…</p></div>`;
+  page.innerHTML = `<h1>${P("title_ai")}</h1><div class="card" id="body"><p class="note">${P("loading")}</p></div>`;
   try {
     const d = await apiGet("/api/guild/"+gid+"/modules");
     const m = d.modules || {};
@@ -615,7 +677,7 @@ async function renderWelcome(){
   if (!needGuild()) return;
   const gid = getGuildId();
   const page = document.getElementById("page");
-  page.innerHTML = `<h1>歡迎／離開</h1><div class="card" id="body"><p class="note">載入中…</p></div>`;
+  page.innerHTML = `<h1>${P("title_welcome")}</h1><div class="card" id="body"><p class="note">${P("loading")}</p></div>`;
   try {
     const d = await apiGet("/api/guild/"+gid+"/modules");
     const m = d.modules||{};
@@ -644,7 +706,7 @@ async function renderDiary(){
   if (!needGuild()) return;
   const gid = getGuildId();
   const page = document.getElementById("page");
-  page.innerHTML = `<h1>日誌頻道</h1><div class="card" id="body"><p class="note">載入中…</p></div>`;
+  page.innerHTML = `<h1>${P("title_diary")}</h1><div class="card" id="body"><p class="note">${P("loading")}</p></div>`;
   try {
     const d = await apiGet("/api/guild/"+gid+"/modules");
     const m = d.modules||{};
@@ -671,7 +733,7 @@ async function renderLanguage(){
   if (!needGuild()) return;
   const gid = getGuildId();
   const page = document.getElementById("page");
-  page.innerHTML = `<h1>語言</h1><div class="card" id="body"><p class="note">載入中…</p></div>`;
+  page.innerHTML = `<h1>${P("title_lang")}</h1><div class="card" id="body"><p class="note">${P("loading")}</p></div>`;
   try {
     const d = await apiGet("/api/guild/"+gid+"/modules");
     const cur = (d.modules||{}).language || "zh_tw";
@@ -715,7 +777,7 @@ async function renderThresholds(){
   if (!needGuild()) return;
   const gid = getGuildId();
   const page = document.getElementById("page");
-  page.innerHTML = `<h1>防炸門檻</h1><div class="card" id="body"><p class="note">載入中…</p></div>`;
+  page.innerHTML = `<h1>${P("title_th")}</h1><div class="card" id="body"><p class="note">${P("loading")}</p></div>`;
   try {
     const d = await apiGet("/api/guild/"+gid+"/antinuke");
     const rows = d.thresholds || [];
@@ -770,7 +832,7 @@ async function renderSettings(){
   if (!isAdmin(sess && sess.user)){ location.hash="#/"; return; }
   const page = document.getElementById("page");
   page.innerHTML = `
-    <h1>API 設定</h1>
+    <h1>${P("title_api")}</h1>
     <div class="card">
       <div class="field"><label>API 根網址</label><input type="url" id="api"/><div class="hint">預設 ${API_DEFAULT}</div></div>
       <div class="field"><label>PANEL_API_SECRET</label><input type="password" id="secret" autocomplete="off"/></div>
@@ -796,7 +858,7 @@ async function renderSite(){
   const sess = getSession();
   if (!isAdmin(sess && sess.user)){ location.hash="#/"; return; }
   const page = document.getElementById("page");
-  page.innerHTML = `<h1>官網顯示</h1><div class="card" id="body"><p class="note">載入中…</p></div>`;
+  page.innerHTML = `<h1>${P("title_site")}</h1><div class="card" id="body"><p class="note">${P("loading")}</p></div>`;
   try {
     const d = await apiGet("/api/site-features");
     const f = d.features || {};
