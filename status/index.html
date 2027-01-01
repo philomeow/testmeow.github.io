@@ -113,7 +113,7 @@
   <div class="wrap">
     <header>
       <div class="brand">
-        <img id="botIcon" alt="測試喵" width="48" height="48" src="https://cdn.discordapp.com/embed/avatars/0.png" />
+        <img id="botIcon" alt="測試喵" width="48" height="48" src="https://testmeow.cc.cd/avatar.jpg" />
         <div>
           <h1>測試喵 · 系統狀態</h1>
           <div class="sub">即時運行資訊</div>
@@ -219,9 +219,7 @@
         document.getElementById("botId").textContent = data.bot_id != null ? String(data.bot_id) : "—";
 
         const icon = document.getElementById("botIcon");
-        if (data.avatar_url) {
-          icon.src = data.avatar_url;
-        }
+        icon.src = 'https://testmeow.cc.cd/avatar.jpg';
 
         document.getElementById("lastCheck").textContent =
           "最後更新：" + new Date().toLocaleString("zh-TW", { hour12: false });
