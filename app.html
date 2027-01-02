@@ -136,7 +136,7 @@ tr.clickable{cursor:pointer}tr.clickable:hover{background:rgba(255,255,255,.03)}
       <a href="#/settings" data-route="/settings" id="nav-settings" class="hidden">API 設定</a>
       <a href="#/site" data-route="/site" id="nav-site" class="hidden">官網顯示</a>
       <a href="#/webhook" data-route="/webhook" id="nav-webhook" class="hidden">網站通知 Webhook</a>
-      <a href="#/host" data-route="/host" id="nav-host" class="hidden">控制面板</a>
+      <a href="#/host" data-route="/host" id="nav-host" class="hidden">控制台</a>
     </nav>
     <div class="sidebar-foot">
       <div style="margin-bottom:10px">
@@ -418,7 +418,7 @@ function applyPanelLang(lang){
     ['[data-route="/whitelist"]', d.nav_wl || '白名單'],
     ['[data-route="/blacklist"]', d.nav_bl || '黑名單'],
     ['[data-route="/cmd-logs"]', d.nav_cmds || '指令使用'],
-    ['[data-route="/host"]', d.nav_host || '控制面板'],
+    ['[data-route="/host"]', d.nav_host || '控制台'],
     ['[data-route="/settings"]', d.nav_api],
     ['[data-route="/site"]', d.nav_site],
     ['[data-route="/webhook"]', d.nav_wh],
@@ -1013,28 +1013,43 @@ async function renderCmdLogs(){
     const d = await apiGet("/api/guild/"+gid+"/cmd-logs");
     const logs = d.logs||[];
     if(!logs.length){ document.getElementById("body").innerHTML = `<p class="muted">目前沒有可顯示的指令紀錄。</p>`; return; }
-    const lines = logs.map(x=>{
-      const u = x.user || x.username || x.user_id || "?";
-      const c = x.command || x.cmd || x.name || "?";
-      const g = x.guild_name || "";
-      return `用戶 ${u} 使用了 /${c}` + (g?`（${g}）`:"");
-    });
-    document.getElementById("body").innerHTML = `<pre style="white-space:pre-wrap;margin:0">${escapeHtml(lines.join("\n"))}</pre>`;
+    const cards = logs.map(x=>{
+      const u = escapeHtml(String(x.user || x.username || x.user_id || "?"));
+      const c = escapeHtml(String(x.command || x.cmd || x.name || "?"));
+      const g = escapeHtml(String(x.guild_name || ""));
+      const t = x.time ? new Date(Number(x.time)*1000).toLocaleString() : "";
+      return `<div class="card" style="padding:12px 14px;margin:0">
+        <div style="font-weight:700">/${c}</div>
+        <div class="muted" style="margin-top:4px">用戶 ${u}${g?(" · "+g):""}</div>
+        ${t?`<div class="muted" style="margin-top:2px;font-size:.8rem">${escapeHtml(t)}</div>`:""}
+      </div>`;
+    }).join("");
+    document.getElementById("body").innerHTML = `<div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:10px">${cards}</div>`;
   }catch(e){ document.getElementById("body").innerHTML = `<p class="note err">${escapeHtml(e.message)}</p>`; }
 }
 async function renderHostPanel(){
   if(!isAdmin()){ location.hash="#/"; return; }
   const page = document.getElementById("page");
-  page.innerHTML = `<h1>控制面板（託管資源）</h1><div class="card" id="body"><p class="note">載入中…</p></div>`;
+  page.innerHTML = `<h1>控制台</h1><div class="card" id="body"><p class="note">載入中…</p></div>`;
   try{
     const d = await apiGet("/api/admin/host-stats");
     const s = d.system||{};
+    const b = d.bot||{};
+    const up = s.uptime_sec!=null ? (Math.floor(s.uptime_sec/3600)+" 時 "+Math.floor((s.uptime_sec%3600)/60)+" 分") : "—";
     document.getElementById("body").innerHTML = `
-      <p>Memory：<strong>${s.memory_used_mb??"—"} MB</strong> / ${s.memory_total_mb??"—"} MB（${s.memory_percent??"—"}%）</p>
-      <p>CPU：<strong>${s.cpu_percent??"—"}%</strong></p>
-      <p>Disk：<strong>${s.disk_used_mb??"—"} MB</strong> / ${s.disk_total_mb??"—"} MB（${s.disk_percent??"—"}%）</p>
-      <p>Running：<strong>${s.uptime_sec!=null?Math.floor(s.uptime_sec/3600)+" h "+Math.floor((s.uptime_sec%3600)/60)+" min":"—"}</strong></p>
-      <p class="muted">約即時讀取；重新整理頁面可更新。</p>`;
+      <div class="stats">
+        <div class="stat"><div class="n">${s.cpu_percent??"—"}%</div><div class="l">CPU</div></div>
+        <div class="stat"><div class="n">${s.memory_percent??"—"}%</div><div class="l">記憶體 ${s.memory_used_mb??"—"}/${s.memory_total_mb??"—"} MB</div></div>
+        <div class="stat"><div class="n">${s.disk_percent??"—"}%</div><div class="l">磁碟 ${s.disk_used_mb??"—"}/${s.disk_total_mb??"—"} MB</div></div>
+        <div class="stat"><div class="n">${up}</div><div class="l">運行時間</div></div>
+      </div>
+      <div class="stats" style="margin-top:12px">
+        <div class="stat"><div class="n">${b.guilds??"—"}</div><div class="l">伺服器</div></div>
+        <div class="stat"><div class="n">${b.latency_ms??"—"} ms</div><div class="l">延遲</div></div>
+        <div class="stat"><div class="n">${b.voice_clients??"—"}</div><div class="l">語音連線</div></div>
+        <div class="stat"><div class="n">${escapeHtml(String(b.version||"—"))}</div><div class="l">版本</div></div>
+      </div>
+      <p class="muted" style="margin-top:12px">重新整理頁面可更新數值。</p>`;
   }catch(e){ document.getElementById("body").innerHTML = `<p class="note err">${escapeHtml(e.message)}</p>`; }
 }
 
