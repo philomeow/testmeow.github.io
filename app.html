@@ -186,6 +186,28 @@ function setActiveNav(){
   });
 }
 function escapeHtml(s){ return String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
+
+function apiBase(){
+  return (localStorage.getItem("TESTMEOW_STATS_API") || API_DEFAULT || "").replace(/\/$/, "");
+}
+function discordAccessToken(){
+  try {
+    const s = JSON.parse(localStorage.getItem("TESTMEOW_DISCORD_SESSION")||"null");
+    return (s && s.token) ? s.token : "";
+  } catch(e){ return ""; }
+}
+function authHeaders(opts){
+  const h = {};
+  if (opts && opts.jsonBody) h["Content-Type"] = "application/json";
+  const secret = (localStorage.getItem("TESTMEOW_PANEL_SECRET") || "").trim();
+  if (secret) h["X-Panel-Secret"] = secret;
+  const t = discordAccessToken();
+  if (t) h["X-Discord-Token"] = t;
+  const adm = (localStorage.getItem("TESTMEOW_ADMIN_SESSION") || "").trim();
+  if (adm) h["X-Admin-Session"] = adm;
+  return h;
+}
+
 async function apiGet(path){
   const base = apiBase();
   if (!base) throw new Error("未設定 API 位址");
