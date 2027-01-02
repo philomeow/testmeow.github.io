@@ -479,7 +479,7 @@ async function renderWebhook(){
   }
   document.getElementById("wh-save").onclick = async ()=>{
     try {
-      await apiPatch("/api/site-webhook", { webhook_url: document.getElementById("wh-url").value.trim() });
+      await apiPatch("/api/site-webhook", { url: document.getElementById("wh-url").value.trim(), webhook_url: document.getElementById("wh-url").value.trim() });
       document.getElementById("wh-msg").className = "note ok";
       document.getElementById("wh-msg").textContent = "已儲存";
       document.getElementById("wh-url").value = "";
@@ -492,7 +492,7 @@ async function renderWebhook(){
   };
   document.getElementById("wh-clear").onclick = async ()=>{
     try {
-      await apiPatch("/api/site-webhook", { webhook_url: "" });
+      await apiPatch("/api/site-webhook", { url: "", webhook_url: "" });
       document.getElementById("wh-msg").className = "note ok";
       document.getElementById("wh-msg").textContent = "已清除";
       document.getElementById("wh-hint").textContent = "尚未設定";
