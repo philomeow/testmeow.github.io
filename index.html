@@ -150,10 +150,9 @@
       font-size: 0.82rem; color: var(--muted); border: 1px solid var(--line);
       padding: 6px 12px; border-radius: 999px; background: rgba(255,255,255,0.03);
     }
-  .site-foot-lang{display:flex;align-items:center;gap:10px;justify-content:center;margin:28px 0 8px;flex-wrap:wrap}
-    .site-foot-lang label{font-size:.82rem;color:var(--muted)}
-    .site-foot-lang select{background:#0d121c;border:1px solid var(--line,#2a3348);color:var(--text,#e8eefc);
-      border-radius:10px;padding:8px 12px;font-size:.88rem;min-width:160px}
+  
+    
+    
     .hero-banner{width:100%;border-radius:16px;overflow:hidden;margin:0 0 22px;border:1px solid var(--line,#2a3348);line-height:0}
     .hero-banner img{width:100%;height:auto;display:block;object-fit:cover;max-height:320px}
     @media(max-width:600px){.hero-banner img{max-height:180px}}
@@ -168,7 +167,8 @@
     }
 
   .wrap{position:relative;z-index:1}
-    .feat,.stat,.faq,header,.card{background:rgba(16,20,30,.82)!important;backdrop-filter:blur(8px)}
+    .feat,.stat,.faq,.card{background:rgba(16,20,30,.82)!important;backdrop-filter:blur(8px)}
+    header{background:rgba(10,14,22,.55)!important;backdrop-filter:blur(12px);border-bottom:1px solid rgba(255,255,255,.06)}
   
 
     header {
@@ -388,15 +388,7 @@
       <p>可能是維護、權限不足或節點異常。請稍候再試；長時間離線可到支援伺服器回報。</p>
     </details>
 <footer>
-    <div class="site-foot-lang">
-      <label for="site-lang">Language / 語言</label>
-      <select id="site-lang">
-        <option value="zh_tw">繁體中文</option>
-        <option value="en">English</option>
-      </select>
-    </div>
-
-      <span>© testmeow.cc.cd</span>
+    <span>© testmeow.cc.cd</span>
       <span><a href="https://panel.testmeow.cc.cd/" data-i18n="nav_panel">控制面板</a> · <a href="/terms"><span data-i18n="nav_terms">服務條款</span></a> · <a href="/privacy"><span data-i18n="nav_privacy">隱私政策</span></a> · <a href="https://discord.gg/Y6juKPsJnR" target="_blank" rel="noopener" data-i18n="nav_support">支援社群</a></span></footer>
   </div>
   <script>
@@ -646,6 +638,30 @@
   });
   if (backdrop) backdrop.addEventListener('click', close);
   document.addEventListener('keydown', function(e){ if (e.key === 'Escape') close(); });
+})();
+</script>
+
+
+<script>
+function setSiteLang(lang) {
+  try { localStorage.setItem('tm_lang', lang); localStorage.setItem('site_lang', lang); } catch (e) {}
+  if (typeof applyI18n === 'function') applyI18n(lang);
+  else if (typeof applyLang === 'function') applyLang(lang);
+  else if (window.I18N && I18N[lang]) {
+    document.querySelectorAll('[data-i18n]').forEach(function (el) {
+      var k = el.getAttribute('data-i18n');
+      if (I18N[lang][k] != null) el.innerHTML = I18N[lang][k];
+    });
+    document.documentElement.lang = (lang === 'en') ? 'en' : 'zh-Hant';
+  }
+  document.querySelectorAll('.lang-btn').forEach(function (b) {
+    b.classList.toggle('active', b.getAttribute('data-lang') === lang);
+  });
+}
+(function () {
+  var lang = 'zh_tw';
+  try { lang = localStorage.getItem('tm_lang') || localStorage.getItem('site_lang') || 'zh_tw'; } catch (e) {}
+  setSiteLang(lang);
 })();
 </script>
 
