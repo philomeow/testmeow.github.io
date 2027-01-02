@@ -136,8 +136,7 @@ tr.clickable{cursor:pointer}tr.clickable:hover{background:rgba(255,255,255,.03)}
       <a href="#/settings" data-route="/settings" id="nav-settings" class="hidden">API 設定</a>
       <a href="#/site" data-route="/site" id="nav-site" class="hidden">官網顯示</a>
       <a href="#/webhook" data-route="/webhook" id="nav-webhook" class="hidden">網站通知 Webhook</a>
-      <a href="#/host" data-route="/host" id="nav-host" class="hidden">控制台</a>
-    </nav>
+</nav>
     <div class="sidebar-foot">
       <div style="margin-bottom:10px">
         <label for="panel-lang" class="muted" style="display:block;font-size:.75rem;margin-bottom:4px">語言 / Language</label>
@@ -418,8 +417,7 @@ function applyPanelLang(lang){
     ['[data-route="/whitelist"]', d.nav_wl || '白名單'],
     ['[data-route="/blacklist"]', d.nav_bl || '黑名單'],
     ['[data-route="/cmd-logs"]', d.nav_cmds || '指令使用'],
-    ['[data-route="/host"]', d.nav_host || '控制台'],
-    ['[data-route="/settings"]', d.nav_api],
+        ['[data-route="/settings"]', d.nav_api],
     ['[data-route="/site"]', d.nav_site],
     ['[data-route="/webhook"]', d.nav_wh],
   ];
@@ -1027,31 +1025,7 @@ async function renderCmdLogs(){
     document.getElementById("body").innerHTML = `<div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:10px">${cards}</div>`;
   }catch(e){ document.getElementById("body").innerHTML = `<p class="note err">${escapeHtml(e.message)}</p>`; }
 }
-async function renderHostPanel(){
-  if(!isAdmin()){ location.hash="#/"; return; }
-  const page = document.getElementById("page");
-  page.innerHTML = `<h1>控制台</h1><div class="card" id="body"><p class="note">載入中…</p></div>`;
-  try{
-    const d = await apiGet("/api/admin/host-stats");
-    const s = d.system||{};
-    const b = d.bot||{};
-    const up = s.uptime_sec!=null ? (Math.floor(s.uptime_sec/3600)+" 時 "+Math.floor((s.uptime_sec%3600)/60)+" 分") : "—";
-    document.getElementById("body").innerHTML = `
-      <div class="stats">
-        <div class="stat"><div class="n">${s.cpu_percent??"—"}%</div><div class="l">CPU</div></div>
-        <div class="stat"><div class="n">${s.memory_percent??"—"}%</div><div class="l">記憶體 ${s.memory_used_mb??"—"}/${s.memory_total_mb??"—"} MB</div></div>
-        <div class="stat"><div class="n">${s.disk_percent??"—"}%</div><div class="l">磁碟 ${s.disk_used_mb??"—"}/${s.disk_total_mb??"—"} MB</div></div>
-        <div class="stat"><div class="n">${up}</div><div class="l">運行時間</div></div>
-      </div>
-      <div class="stats" style="margin-top:12px">
-        <div class="stat"><div class="n">${b.guilds??"—"}</div><div class="l">伺服器</div></div>
-        <div class="stat"><div class="n">${b.latency_ms??"—"} ms</div><div class="l">延遲</div></div>
-        <div class="stat"><div class="n">${b.voice_clients??"—"}</div><div class="l">語音連線</div></div>
-        <div class="stat"><div class="n">${escapeHtml(String(b.version||"—"))}</div><div class="l">版本</div></div>
-      </div>
-      <p class="muted" style="margin-top:12px">重新整理頁面可更新數值。</p>`;
-  }catch(e){ document.getElementById("body").innerHTML = `<p class="note err">${escapeHtml(e.message)}</p>`; }
-}
+
 
 
 async function render(){
@@ -1074,7 +1048,6 @@ async function render(){
   if (r.startsWith("/whitelist")){ await renderListIds("whitelist"); return; }
   if (r.startsWith("/blacklist")){ await renderListIds("blacklist"); return; }
   if (r.startsWith("/cmd-logs")){ await renderCmdLogs(); return; }
-  if (r.startsWith("/host")){ await renderHostPanel(); return; }
   if (r.startsWith("/keywords")){ await renderKeywords(); return; }
   if (r.startsWith("/webhook")){ await renderWebhook(); return; }
   if (r.startsWith("/site")){ await renderSite(); return; }
@@ -1109,8 +1082,6 @@ function showApp(user){
   document.getElementById("nav-site").classList.toggle("hidden", !admin);
   const nw = document.getElementById("nav-webhook");
   if (nw) nw.classList.toggle("hidden", !admin);
-  const nh = document.getElementById("nav-host");
-  if (nh) nh.classList.toggle("hidden", !admin);
   const sec = document.getElementById("sec-admin");
   if (sec) sec.classList.toggle("hidden", !admin);
   render();
