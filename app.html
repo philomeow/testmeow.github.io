@@ -991,9 +991,9 @@ async function renderListIds(kind){
       <div class="field"><label>Discord 用戶 ID</label><input id="uid" placeholder="只支援用戶 ID"/></div>
       <div class="row"><button class="btn-primary" id="add">新增</button>
       <button class="btn-ghost" id="rm">移除</button></div>
-      <pre id="list" style="margin-top:12px;white-space:pre-wrap">${ids.map(x=>escapeHtml(String(x))).join("\\n")||"（空）"}</pre>
+      <pre id="list" style="margin-top:12px;white-space:pre-wrap">${ids.map(x=>escapeHtml(String(x))).join("\n")||"（空）"}</pre>
       <p class="note" id="msg"></p>`;
-    const reload = async()=>{ const d2=await apiGet("/api/guild/"+gid+"/"+kind); document.getElementById("list").textContent=(d2.ids||[]).join("\\n")||"（空）"; };
+    const reload = async()=>{ const d2=await apiGet("/api/guild/"+gid+"/"+kind); document.getElementById("list").textContent=(d2.ids||[]).join("\n")||"（空）"; };
     document.getElementById("add").onclick = async()=>{
       try{ await apiPost("/api/guild/"+gid+"/"+kind,{action:"add",user_id:document.getElementById("uid").value}); await reload(); document.getElementById("msg").textContent="已新增"; }
       catch(e){ document.getElementById("msg").textContent=e.message; }
@@ -1019,7 +1019,7 @@ async function renderCmdLogs(){
       const g = x.guild_name || "";
       return `用戶 ${u} 使用了 /${c}` + (g?`（${g}）`:"");
     });
-    document.getElementById("body").innerHTML = `<pre style="white-space:pre-wrap;margin:0">${escapeHtml(lines.join("\\n"))}</pre>`;
+    document.getElementById("body").innerHTML = `<pre style="white-space:pre-wrap;margin:0">${escapeHtml(lines.join("\n"))}</pre>`;
   }catch(e){ document.getElementById("body").innerHTML = `<p class="note err">${escapeHtml(e.message)}</p>`; }
 }
 async function renderHostPanel(){
