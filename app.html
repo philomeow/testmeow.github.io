@@ -128,10 +128,15 @@ tr.clickable{cursor:pointer}tr.clickable:hover{background:rgba(255,255,255,.03)}
       <a href="#/welcome" data-route="/welcome">歡迎／離開</a>
       <a href="#/diary" data-route="/diary">日誌</a>
       <a href="#/language" data-route="/language">語言</a>
+      <a href="#/count-channels" data-route="/count-channels">計數頻道</a>
+      <a href="#/whitelist" data-route="/whitelist">白名單</a>
+      <a href="#/blacklist" data-route="/blacklist">黑名單</a>
+      <a href="#/cmd-logs" data-route="/cmd-logs">指令使用</a>
       <div class="sec" id="sec-admin" class="hidden">管理員</div>
       <a href="#/settings" data-route="/settings" id="nav-settings" class="hidden">API 設定</a>
       <a href="#/site" data-route="/site" id="nav-site" class="hidden">官網顯示</a>
       <a href="#/webhook" data-route="/webhook" id="nav-webhook" class="hidden">網站通知 Webhook</a>
+      <a href="#/host" data-route="/host" id="nav-host" class="hidden">控制面板</a>
     </nav>
     <div class="sidebar-foot">
       <div style="margin-bottom:10px">
@@ -163,19 +168,9 @@ const AUTH_URL = "https://discord.com/api/oauth2/authorize?client_id=" + encodeU
   + "&redirect_uri=" + encodeURIComponent(REDIRECT_URI)
   + "&response_type=token&scope=" + encodeURIComponent(SCOPES);
 
-function isAdmin(user){ return !!(user && ADMIN_IDS.has(String(user.id))); }
-function apiBase(){ return (localStorage.getItem("TESTMEOW_STATS_API") || API_DEFAULT || "").replace(/\/$/,""); }
-function apiSecret(){ return localStorage.getItem("TESTMEOW_PANEL_SECRET")||""; }
-function discordAccessToken(){ const s=getSession(); return (s&&s.token)?s.token:""; }
-function authHeaders(opts){
-  opts = opts || {};
-  const h = {};
-  if (opts.jsonBody) h["Content-Type"] = "application/json";
-  const s = apiSecret();
-  const dt = discordAccessToken();
-  if (dt) h["X-Discord-Token"] = dt;
-  if (s) h["X-Panel-Secret"] = s;
-  return h;
+function isAdmin(user){
+  const sess = localStorage.getItem("TESTMEOW_ADMIN_SESSION") || "";
+  return !!sess;
 }
 function route(){
   let h = location.hash.replace(/^#/,"") || "/";
@@ -397,6 +392,11 @@ function applyPanelLang(lang){
     ['[data-route="/welcome"]', d.nav_welcome],
     ['[data-route="/diary"]', d.nav_diary],
     ['[data-route="/language"]', d.nav_lang],
+    ['[data-route="/count-channels"]', d.nav_count || '計數頻道'],
+    ['[data-route="/whitelist"]', d.nav_wl || '白名單'],
+    ['[data-route="/blacklist"]', d.nav_bl || '黑名單'],
+    ['[data-route="/cmd-logs"]', d.nav_cmds || '指令使用'],
+    ['[data-route="/host"]', d.nav_host || '控制面板'],
     ['[data-route="/settings"]', d.nav_api],
     ['[data-route="/site"]', d.nav_site],
     ['[data-route="/webhook"]', d.nav_wh],
@@ -912,6 +912,111 @@ async function renderSite(){
   } catch(e){ document.getElementById("body").innerHTML=`<p class="note err">${escapeHtml(e.message)}</p>`; }
 }
 
+function getSelectedGuildId(){
+  try{
+    if (typeof getGuildId === "function") {
+      const g = getGuildId();
+      if (g) return String(g);
+    }
+    const v = localStorage.getItem("TESTMEOW_PANEL_GUILD") || localStorage.getItem("TESTMEOW_SELECTED_GUILD") || "";
+    return v || null;
+  }catch(e){ return null; }
+}
+
+async function renderCountChannels(){
+  const gid = getSelectedGuildId && getSelectedGuildId();
+  const page = document.getElementById("page");
+  if(!gid){ page.innerHTML = `<p class="note">請先選擇伺服器</p>`; return; }
+  page.innerHTML = `<h1>計數頻道</h1><div class="card" id="body"><p class="note">載入中…</p></div>`;
+  try{
+    const d = await apiGet("/api/guild/"+gid+"/count-channels");
+    if(!d.configured){
+      document.getElementById("body").innerHTML = `<p class="note">請使用 <code>/create-count-channels</code> 來設置計數頻道</p>`;
+      return;
+    }
+    const t = d.templates || {};
+    document.getElementById("body").innerHTML = `
+      <p class="muted">名稱中的 <code>{Member Count}</code> <code>{Members}</code> <code>{Bots}</code> <code>{Online}</code> 會自動替換成數字。</p>
+      <div class="field"><label>總人數頻道名稱</label><input id="n-total" value="${escapeHtml(t.name_total||'')}"/></div>
+      <div class="field"><label>成員數頻道名稱</label><input id="n-members" value="${escapeHtml(t.name_members||'')}"/></div>
+      <div class="field"><label>機器人數頻道名稱</label><input id="n-bots" value="${escapeHtml(t.name_bots||'')}"/></div>
+      <div class="field"><label>上線人數頻道名稱</label><input id="n-online" value="${escapeHtml(t.name_online||'')}"/></div>
+      <button class="btn-primary" id="save">儲存</button><p class="note" id="msg"></p>`;
+    document.getElementById("save").onclick = async ()=>{
+      try{
+        await apiPatch("/api/guild/"+gid+"/count-channels", {templates:{
+          name_total: document.getElementById("n-total").value,
+          name_members: document.getElementById("n-members").value,
+          name_bots: document.getElementById("n-bots").value,
+          name_online: document.getElementById("n-online").value,
+        }});
+        document.getElementById("msg").textContent = "已儲存並更新頻道名稱";
+        document.getElementById("msg").className = "note ok";
+      }catch(e){ document.getElementById("msg").textContent = e.message; document.getElementById("msg").className = "note err"; }
+    };
+  }catch(e){ document.getElementById("body").innerHTML = `<p class="note err">${escapeHtml(e.message)}</p>`; }
+}
+async function renderListIds(kind){
+  const gid = getSelectedGuildId && getSelectedGuildId();
+  const page = document.getElementById("page");
+  const title = kind==="whitelist"?"白名單":"黑名單";
+  if(!gid){ page.innerHTML = `<p class="note">請先選擇伺服器</p>`; return; }
+  page.innerHTML = `<h1>${title}</h1><div class="card" id="body"><p class="note">載入中…</p></div>`;
+  try{
+    const d = await apiGet("/api/guild/"+gid+"/"+kind);
+    const ids = d.ids||[];
+    document.getElementById("body").innerHTML = `
+      <div class="field"><label>Discord 用戶 ID</label><input id="uid" placeholder="只支援用戶 ID"/></div>
+      <div class="row"><button class="btn-primary" id="add">新增</button>
+      <button class="btn-ghost" id="rm">移除</button></div>
+      <pre id="list" style="margin-top:12px;white-space:pre-wrap">${ids.map(x=>escapeHtml(String(x))).join("\\n")||"（空）"}</pre>
+      <p class="note" id="msg"></p>`;
+    const reload = async()=>{ const d2=await apiGet("/api/guild/"+gid+"/"+kind); document.getElementById("list").textContent=(d2.ids||[]).join("\\n")||"（空）"; };
+    document.getElementById("add").onclick = async()=>{
+      try{ await apiPost("/api/guild/"+gid+"/"+kind,{action:"add",user_id:document.getElementById("uid").value}); await reload(); document.getElementById("msg").textContent="已新增"; }
+      catch(e){ document.getElementById("msg").textContent=e.message; }
+    };
+    document.getElementById("rm").onclick = async()=>{
+      try{ await apiPost("/api/guild/"+gid+"/"+kind,{action:"remove",user_id:document.getElementById("uid").value}); await reload(); document.getElementById("msg").textContent="已移除"; }
+      catch(e){ document.getElementById("msg").textContent=e.message; }
+    };
+  }catch(e){ document.getElementById("body").innerHTML = `<p class="note err">${escapeHtml(e.message)}</p>`; }
+}
+async function renderCmdLogs(){
+  const gid = getSelectedGuildId && getSelectedGuildId();
+  const page = document.getElementById("page");
+  if(!gid){ page.innerHTML = `<p class="note">請先選擇伺服器</p>`; return; }
+  page.innerHTML = `<h1>指令使用</h1><div class="card" id="body"><p class="note">載入中…</p></div>`;
+  try{
+    const d = await apiGet("/api/guild/"+gid+"/cmd-logs");
+    const logs = d.logs||[];
+    if(!logs.length){ document.getElementById("body").innerHTML = `<p class="muted">目前沒有可顯示的指令紀錄。</p>`; return; }
+    const lines = logs.map(x=>{
+      const u = x.user || x.username || x.user_id || "?";
+      const c = x.command || x.cmd || x.name || "?";
+      const g = x.guild_name || "";
+      return `用戶 ${u} 使用了 /${c}` + (g?`（${g}）`:"");
+    });
+    document.getElementById("body").innerHTML = `<pre style="white-space:pre-wrap;margin:0">${escapeHtml(lines.join("\\n"))}</pre>`;
+  }catch(e){ document.getElementById("body").innerHTML = `<p class="note err">${escapeHtml(e.message)}</p>`; }
+}
+async function renderHostPanel(){
+  if(!isAdmin()){ location.hash="#/"; return; }
+  const page = document.getElementById("page");
+  page.innerHTML = `<h1>控制面板（託管資源）</h1><div class="card" id="body"><p class="note">載入中…</p></div>`;
+  try{
+    const d = await apiGet("/api/admin/host-stats");
+    const s = d.system||{};
+    document.getElementById("body").innerHTML = `
+      <p>Memory：<strong>${s.memory_used_mb??"—"} MB</strong> / ${s.memory_total_mb??"—"} MB（${s.memory_percent??"—"}%）</p>
+      <p>CPU：<strong>${s.cpu_percent??"—"}%</strong></p>
+      <p>Disk：<strong>${s.disk_used_mb??"—"} MB</strong> / ${s.disk_total_mb??"—"} MB（${s.disk_percent??"—"}%）</p>
+      <p>Running：<strong>${s.uptime_sec!=null?Math.floor(s.uptime_sec/3600)+" h "+Math.floor((s.uptime_sec%3600)/60)+" min":"—"}</strong></p>
+      <p class="muted">約即時讀取；重新整理頁面可更新。</p>`;
+  }catch(e){ document.getElementById("body").innerHTML = `<p class="note err">${escapeHtml(e.message)}</p>`; }
+}
+
+
 async function render(){
   const r = route();
   setActiveNav();
@@ -928,6 +1033,11 @@ async function render(){
   if (r.startsWith("/welcome")){ await renderWelcome(); return; }
   if (r.startsWith("/diary")){ await renderDiary(); return; }
   if (r.startsWith("/language")){ await renderLanguage(); return; }
+  if (r.startsWith("/count-channels")){ await renderCountChannels(); return; }
+  if (r.startsWith("/whitelist")){ await renderListIds("whitelist"); return; }
+  if (r.startsWith("/blacklist")){ await renderListIds("blacklist"); return; }
+  if (r.startsWith("/cmd-logs")){ await renderCmdLogs(); return; }
+  if (r.startsWith("/host")){ await renderHostPanel(); return; }
   if (r.startsWith("/keywords")){ await renderKeywords(); return; }
   if (r.startsWith("/webhook")){ await renderWebhook(); return; }
   if (r.startsWith("/site")){ await renderSite(); return; }
@@ -957,11 +1067,13 @@ function showApp(user){
   document.getElementById("u-avatar").src = user.avatar
     ? "https://cdn.discordapp.com/avatars/"+user.id+"/"+user.avatar+".png?size=64"
     : "https://cdn.discordapp.com/embed/avatars/0.png";
-  const admin = isAdmin(user);
+  const admin = isAdmin();
   document.getElementById("nav-settings").classList.toggle("hidden", !admin);
   document.getElementById("nav-site").classList.toggle("hidden", !admin);
   const nw = document.getElementById("nav-webhook");
   if (nw) nw.classList.toggle("hidden", !admin);
+  const nh = document.getElementById("nav-host");
+  if (nh) nh.classList.toggle("hidden", !admin);
   const sec = document.getElementById("sec-admin");
   if (sec) sec.classList.toggle("hidden", !admin);
   render();

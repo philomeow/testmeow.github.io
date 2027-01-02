@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="robots" content="noindex,nofollow" />
+  <title>管理員登入</title>
+  <style>
+    body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;
+      font-family:system-ui,sans-serif;background:#0b0f14;color:#e8eef7}
+    .card{width:min(400px,92vw);background:#121821;border:1px solid rgba(255,255,255,.08);
+      border-radius:16px;padding:24px}
+    h1{margin:0 0 16px;font-size:1.2rem}
+    label{display:block;font-size:.82rem;color:#93a1b5;margin:12px 0 6px}
+    input{width:100%;box-sizing:border-box;padding:10px 12px;border-radius:10px;
+      border:1px solid rgba(255,255,255,.12);background:#0d121c;color:#fff}
+    .row{display:flex;gap:8px;align-items:center}
+    .captcha{font-weight:700;letter-spacing:.12em;background:#1a2436;padding:10px 12px;
+      border-radius:10px;min-width:90px;text-align:center;user-select:none}
+    button{margin-top:16px;width:100%;padding:12px;border:0;border-radius:10px;
+      background:#3b82f6;color:#fff;font-weight:700;cursor:pointer}
+    .err{color:#ff8e8e;font-size:.88rem;margin-top:10px;display:none}
+    .ok{color:#3dd68c;font-size:.88rem;margin-top:10px;display:none}
+    .hint{color:#93a1b5;font-size:.78rem;margin-top:12px}
+  </style>
+<link rel="icon" href="/favicon.ico" sizes="any" />
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png" />
+<link rel="icon" type="image/png" sizes="16x16" href="/favicon-16.png" />
+<link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+</head>
+<body>
+  <div class="card">
+    <h1>管理員登入</h1>
+    <label>帳號</label>
+    <input id="user" autocomplete="username" />
+    <label>密碼</label>
+    <input id="pass" type="password" autocomplete="current-password" />
+    <label>驗證碼</label>
+    <div class="row">
+      <input id="captcha" placeholder="輸入右側驗證碼" style="flex:1" />
+      <div class="captcha" id="capShow">----</div>
+    </div>
+    <button type="button" id="btn">登入</button>
+    <div class="err" id="err"></div>
+    <div class="ok" id="ok"></div>
+    <p class="hint">僅限本頁登入。登入後可在控制面板管理員功能使用。</p>
+  </div>
+  <script>
+    const API = (localStorage.getItem("TESTMEOW_STATS_API") || "https://testmeow.lunafy.dev").replace(/\/$/, "");
+    let captchaId = "";
+    async function loadCaptcha(){
+      const r = await fetch(API + "/api/admin/captcha", {cache:"no-store"});
+      const j = await r.json();
+      captchaId = j.captcha_id;
+      document.getElementById("capShow").textContent = j.captcha || "----";
+    }
+    loadCaptcha().catch(()=>{ document.getElementById("err").style.display="block"; document.getElementById("err").textContent="無法取得驗證碼（API 連線失敗）"; });
+    document.getElementById("btn").onclick = async ()=>{
+      const err = document.getElementById("err"); const ok = document.getElementById("ok");
+      err.style.display="none"; ok.style.display="none";
+      try{
+        const r = await fetch(API + "/api/admin/login", {
+          method:"POST", headers:{"Content-Type":"application/json"},
+          body: JSON.stringify({
+            username: document.getElementById("user").value.trim(),
+            password: document.getElementById("pass").value,
+            captcha: document.getElementById("captcha").value.trim(),
+            captcha_id: captchaId
+          })
+        });
+        const j = await r.json();
+        if(!j.ok){ throw new Error(j.error || ("HTTP "+r.status)); }
+        localStorage.setItem("TESTMEOW_ADMIN_SESSION", j.session);
+        ok.style.display="block"; ok.textContent="登入成功，可前往控制面板使用管理員功能。";
+        setTimeout(()=>{ location.href = "https://panel.testmeow.cc.cd/"; }, 800);
+      }catch(e){
+        err.style.display="block"; err.textContent = "登入失敗：" + (e.message||e);
+        loadCaptcha();
+      }
+    };
+  </script>
+</body>
+</html>
